@@ -1,0 +1,4545 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Engineering and software portfolio of Hussein Abdullah Yaqoub (Uvvvo) — petroleum simulation platforms, applied AI systems, and modern web and mobile applications." />
+  <meta name="theme-color" content="#F6F4EF" />
+  <title>Hussein Abdullah Yaqoub | Uvvvo — Petroleum Engineer &amp; Software Developer</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Tonal Light Architectural Surfaces — Distinct Materials, Zero Repetitive Blocks */
+      --canvas: #F6F4EF;           /* Warm Limestone */
+      --vellum: #FCFBF8;           /* Porcelain Vellum */
+      --travertine: #EFECE4;       /* Honed Travertine */
+      --mist: #EDF1EF;             /* Pale Mineral Mist */
+      --parchment: #F7F2EA;        /* Warm Sedimentary Parchment */
+      --sandstone: #E9E4D9;        /* Sandstone Folio */
+
+      /* Ink Hierarchy */
+      --ink-950: #131715;          /* Deep Shale */
+      --ink-800: #252C28;          /* Basalt */
+      --ink-600: #4A534E;          /* Graphite */
+      --ink-400: #757E79;          /* Mineral Slate */
+      --ink-300: #9DA5A0;          /* Ash */
+
+      /* Restrained Mineral Accents (Used Sparingly by Discipline) */
+      --emerald: #1D5847;          /* Brand Raven Emerald (from logo.svg) */
+      --emerald-soft: rgba(29, 88, 71, 0.08);
+      --emerald-line: rgba(29, 88, 71, 0.24);
+      --copper: #996537;           /* Subsurface Ochre / Stratum Numerals */
+      --copper-soft: rgba(153, 101, 55, 0.08);
+      --steel: #2B4858;            /* Computational Telemetry Slate */
+      --steel-soft: rgba(43, 72, 88, 0.08);
+
+      /* Hairlines & Diffused Depth */
+      --hairline: rgba(19, 23, 21, 0.09);
+      --hairline-mid: rgba(19, 23, 21, 0.16);
+      --hairline-strong: rgba(19, 23, 21, 0.30);
+      --shadow-soft: 0 18px 50px -18px rgba(19, 23, 21, 0.08), 0 4px 14px -6px rgba(19, 23, 21, 0.04);
+      --shadow-float: 0 24px 64px -20px rgba(19, 23, 21, 0.12), 0 6px 18px -8px rgba(19, 23, 21, 0.05);
+
+      /* Typography */
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: "Instrument Serif", Georgia, serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+      /* Geometry & Motion Curves */
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-silk: cubic-bezier(0.32, 0.72, 0, 1);
+      --max-w: 1280px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--canvas);
+      color-scheme: light;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--canvas);
+      color: var(--ink-950);
+      line-height: 1.65;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    ::selection {
+      background: var(--emerald);
+      color: var(--vellum);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--emerald);
+      outline-offset: 3px;
+    }
+
+    /* Fine architectural paper grain — fixed, pointer-events none */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      pointer-events: none;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-size: 240px 240px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -80px;
+      left: 20px;
+      z-index: 200;
+      background: var(--ink-950);
+      color: var(--vellum);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: top 0.3s var(--ease-expo);
+    }
+    .skip-link:focus {
+      top: 18px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 56px);
+    }
+
+    /* =========================================================================
+       WELL-LOG DEPTH RAIL (Subtle Petroleum × Software Scroll Signature)
+       ========================================================================= */
+    .depth-rail {
+      position: fixed;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 35;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .depth-readout {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      color: var(--ink-400);
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .depth-track {
+      width: 1px;
+      height: 112px;
+      background: var(--hairline-mid);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .depth-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--emerald);
+      transform-origin: top center;
+      transform: scaleY(0);
+    }
+
+    .depth-code {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.12em;
+      color: var(--copper);
+    }
+
+    /* =========================================================================
+       FLOATING GLASS ISLAND NAVIGATION (Detached, Zero Cliché Icons)
+       ========================================================================= */
+    .nav-shell {
+      position: fixed;
+      top: 18px;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      display: flex;
+      justify-content: center;
+      padding: 0 18px;
+      pointer-events: none;
+    }
+
+    .nav-island {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(16px, 3vw, 40px);
+      width: 100%;
+      max-width: 1160px;
+      padding: 10px 14px 10px 16px;
+      border-radius: 999px;
+      background: rgba(252, 251, 248, 0.78);
+      backdrop-filter: blur(20px) saturate(1.2);
+      -webkit-backdrop-filter: blur(20px) saturate(1.2);
+      border: 1px solid rgba(19, 23, 21, 0.09);
+      box-shadow: 0 8px 30px -12px rgba(19, 23, 21, 0.08);
+      transition: transform 0.6s var(--ease-silk), background 0.4s var(--ease-silk), box-shadow 0.5s var(--ease-silk), max-width 0.6s var(--ease-silk);
+    }
+
+    .nav-island.scrolled {
+      max-width: 980px;
+      background: rgba(252, 251, 248, 0.90);
+      box-shadow: var(--shadow-float);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--travertine);
+      border: 1px solid var(--hairline);
+      padding: 5px;
+      transition: transform 0.5s var(--ease-expo), border-color 0.3s var(--ease-silk);
+    }
+
+    .brand:hover .brand-mark {
+      transform: rotate(-4deg) scale(1.06);
+      border-color: var(--emerald-line);
+    }
+
+    .brand-mark svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-size: 0.87rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-950);
+    }
+
+    .brand-handle {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      color: var(--emerald);
+      text-transform: uppercase;
+      margin-top: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+    }
+
+    .nav-links a {
+      font-size: 0.83rem;
+      font-weight: 500;
+      color: var(--ink-600);
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: color 0.3s var(--ease-silk), background 0.3s var(--ease-silk);
+      position: relative;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--ink-950);
+      background: rgba(19, 23, 21, 0.045);
+    }
+
+    .nav-links a.active::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 3px;
+      width: 14px;
+      height: 1.5px;
+      transform: translateX(-50%);
+      background: var(--emerald);
+      border-radius: 2px;
+    }
+
+    .nav-end {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--ink-950);
+      color: var(--vellum);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: transform 0.35s var(--ease-expo), background 0.35s var(--ease-silk);
+    }
+
+    .nav-cta:hover {
+      background: var(--emerald);
+      transform: translateY(-1px);
+    }
+
+    .nav-cta:active {
+      transform: scale(0.97);
+    }
+
+    .menu-pill {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-mid);
+      background: var(--vellum);
+      color: var(--ink-950);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s var(--ease-silk), border-color 0.3s var(--ease-silk);
+    }
+
+    .menu-pill:hover {
+      border-color: var(--ink-950);
+    }
+
+    /* Full-Screen Frosted Mobile Overlay with Staggered Reveal */
+    .mobile-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background: rgba(246, 244, 239, 0.94);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 100px 28px 40px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.45s var(--ease-silk), visibility 0.45s var(--ease-silk);
+    }
+
+    .mobile-overlay.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .mobile-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 440px;
+    }
+
+    .mobile-nav-item {
+      overflow: hidden;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .mobile-nav-item a {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 16px 0;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink-950);
+      transform: translateY(105%);
+      opacity: 0;
+      transition: transform 0.65s var(--ease-expo), opacity 0.55s var(--ease-silk), color 0.25s;
+    }
+
+    .mobile-nav-item a span.idx {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--copper);
+      font-weight: 500;
+    }
+
+    .mobile-overlay.open .mobile-nav-item a {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .mobile-overlay.open .mobile-nav-item:nth-child(1) a { transition-delay: 0.06s; }
+    .mobile-overlay.open .mobile-nav-item:nth-child(2) a { transition-delay: 0.11s; }
+    .mobile-overlay.open .mobile-nav-item:nth-child(3) a { transition-delay: 0.16s; }
+    .mobile-overlay.open .mobile-nav-item:nth-child(4) a { transition-delay: 0.21s; }
+    .mobile-overlay.open .mobile-nav-item:nth-child(5) a { transition-delay: 0.26s; }
+    .mobile-overlay.open .mobile-nav-item:nth-child(6) a { transition-delay: 0.31s; }
+
+    /* =========================================================================
+       HERO — SUBSURFACE CONTOUR CANVAS + EDITORIAL SPLIT + DOUBLE-BEZEL RAVEN
+       ========================================================================= */
+    .hero {
+      position: relative;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 124px 0 72px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .hero-about-wrap {
+      position: relative;
+      z-index: 2;
+      margin-top: clamp(44px, 5vw, 68px);
+      padding-top: clamp(32px, 4vw, 48px);
+      border-top: 1px solid var(--hairline);
+    }
+
+    .hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: clamp(36px, 5vw, 76px);
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-600);
+      margin-bottom: 28px;
+    }
+
+    .hero-kicker-rule {
+      width: 28px;
+      height: 1px;
+      background: var(--emerald);
+      display: inline-block;
+    }
+
+    .hero-title {
+      font-size: clamp(2.45rem, 4.9vw, 4.35rem);
+      font-weight: 800;
+      line-height: 1.07;
+      letter-spacing: -0.038em;
+      color: var(--ink-950);
+      margin-bottom: 26px;
+    }
+
+    .hero-title .line-mask {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.06em;
+    }
+
+    .hero-title .line-inner {
+      display: block;
+      will-change: transform, opacity;
+    }
+
+    .hero-title em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.12em;
+      color: var(--emerald);
+      letter-spacing: -0.015em;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.06rem, 1.55vw, 1.28rem);
+      font-weight: 500;
+      color: var(--ink-800);
+      letter-spacing: -0.015em;
+      max-width: 560px;
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    .hero-desc {
+      font-size: 0.98rem;
+      color: var(--ink-600);
+      max-width: 575px;
+      margin-bottom: 36px;
+      line-height: 1.72;
+    }
+
+    /* Tactile Buttons (Zero Cliché Icons — Pure Typographic Precision) */
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 52px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      border: 1px solid var(--hairline-mid);
+      background: var(--vellum);
+      color: var(--ink-950);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.45s var(--ease-expo), border-color 0.35s var(--ease-silk), background 0.35s var(--ease-silk), color 0.35s var(--ease-silk), box-shadow 0.45s var(--ease-silk);
+      will-change: transform;
+    }
+
+    .btn:hover {
+      border-color: var(--ink-950);
+      box-shadow: 0 12px 26px -12px rgba(19, 23, 21, 0.16);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--ink-950);
+      color: var(--vellum);
+      border-color: var(--ink-950);
+    }
+
+    .btn-primary:hover {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: var(--vellum);
+    }
+
+    .btn-ghost-link {
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--hairline-strong);
+      border-radius: 0;
+      padding: 8px 2px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-600);
+      cursor: pointer;
+      transition: color 0.3s var(--ease-silk), border-color 0.3s var(--ease-silk);
+    }
+
+    .btn-ghost-link:hover {
+      color: var(--emerald);
+      border-color: var(--emerald);
+    }
+
+    /* Telemetry Metrics Bar */
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--hairline-mid);
+      padding-top: 24px;
+      gap: 20px;
+    }
+
+    .metric {
+      position: relative;
+      padding-left: 16px;
+      border-left: 1px solid var(--hairline);
+    }
+
+    .metric:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+      font-weight: 600;
+      color: var(--ink-950);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+    }
+
+    .metric-val.is-accent {
+      color: var(--emerald);
+    }
+
+    .metric-label {
+      font-size: 0.77rem;
+      color: var(--ink-400);
+      margin-top: 6px;
+      line-height: 1.35;
+    }
+
+    /* Double-Bezel Machined Vellum Raven Instrument Chamber */
+    .instrument-outer {
+      padding: 10px;
+      border-radius: 28px;
+      background: rgba(19, 23, 21, 0.035);
+      border: 1px solid var(--hairline);
+      box-shadow: var(--shadow-soft);
+      perspective: 900px;
+    }
+
+    .instrument-core {
+      position: relative;
+      border-radius: 20px;
+      background: linear-gradient(160deg, var(--vellum) 0%, #F2EFE7 100%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 1px 2px rgba(19, 23, 21, 0.04);
+      padding: 26px 26px 22px;
+      min-height: 440px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      transform-style: preserve-3d;
+      transition: transform 0.65s var(--ease-expo), border-color 0.4s var(--ease-silk), box-shadow 0.45s var(--ease-silk);
+      will-change: transform;
+    }
+
+    .instrument-core.is-enraged {
+      border-color: rgba(186, 56, 38, 0.42);
+      box-shadow: inset 0 0 42px rgba(186, 56, 38, 0.11), 0 18px 46px -14px rgba(186, 56, 38, 0.18);
+    }
+
+    .instrument-core.is-shattered {
+      border-color: rgba(29, 88, 71, 0.38);
+      box-shadow: inset 0 0 36px rgba(29, 88, 71, 0.09), 0 18px 46px -14px rgba(29, 88, 71, 0.16);
+    }
+
+    .raven-fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .raven-aura {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      background: radial-gradient(circle at 48% 38%, rgba(196, 54, 36, 0.22) 0%, rgba(29, 88, 71, 0.08) 42%, transparent 72%);
+      transition: opacity 0.32s var(--ease-silk);
+    }
+
+    .instrument-core.is-enraged .raven-aura {
+      opacity: 1;
+    }
+
+    /* Subtle drafting crosshairs inside instrument plate */
+    .instrument-core::before {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border: 1px dashed rgba(19, 23, 21, 0.08);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    .instrument-sheen {
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.65), transparent 55%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s var(--ease-silk);
+    }
+
+    .instrument-core:hover .instrument-sheen {
+      opacity: 0.9;
+    }
+
+    .instrument-head,
+    .instrument-foot {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-400);
+    }
+
+    .instrument-foot {
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .instrument-foot span:last-child {
+      color: var(--emerald);
+      font-weight: 500;
+    }
+
+    .raven-stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 276px;
+      aspect-ratio: 1410 / 1348;
+      margin: 22px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .raven-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 18px 28px rgba(19, 23, 21, 0.09));
+      will-change: transform;
+    }
+
+    .raven-svg path {
+      transform-box: fill-box;
+      transform-origin: center;
+      will-change: transform, opacity;
+      transition: fill 0.22s var(--ease-silk), filter 0.22s var(--ease-silk);
+    }
+
+    .instrument-core.is-tense .raven-svg path[data-part="eye"] {
+      fill: #C63A27;
+      filter: drop-shadow(0 0 18px rgba(198, 58, 39, 0.85));
+    }
+
+    .instrument-core.is-enraged .raven-svg path[data-part="eye"] {
+      fill: #E03A24;
+      filter: drop-shadow(0 0 34px rgba(224, 58, 36, 0.95));
+    }
+
+    .instrument-core.is-enraged .raven-svg .facet-accent {
+      fill: #1A6B54;
+    }
+
+    .instrument-core:hover .raven-svg .facet-accent {
+      filter: brightness(1.12);
+    }
+
+    .raven-status-hint {
+      transition: color 0.25s var(--ease-silk);
+    }
+
+    .instrument-core.is-enraged .raven-status-hint {
+      color: #B83322;
+      font-weight: 600;
+    }
+
+    .instrument-core.is-shattered .raven-status-hint {
+      color: var(--emerald);
+      font-weight: 600;
+    }
+
+    .coord-strip {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--ink-300);
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =========================================================================
+       SHARED SECTION ARCHITECTURE (Macro-Whitespace & Material Contrast)
+       ========================================================================= */
+    .band {
+      padding: clamp(88px, 10vw, 144px) 0;
+      border-bottom: 1px solid var(--hairline);
+      position: relative;
+    }
+
+    .band--travertine { background-color: var(--travertine); }
+    .band--limestone  { background-color: var(--canvas); }
+    .band--mist       { background-color: var(--mist); }
+    .band--vellum     { background-color: var(--vellum); }
+    .band--sandstone  { background-color: var(--sandstone); }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 28px;
+      align-items: end;
+      margin-bottom: clamp(44px, 6vw, 76px);
+    }
+
+    .section-index {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--copper);
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 3.4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.032em;
+      color: var(--ink-950);
+    }
+
+    .section-title em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.12em;
+      color: var(--emerald);
+      letter-spacing: -0.01em;
+    }
+
+    .section-note {
+      font-size: 0.98rem;
+      color: var(--ink-600);
+      max-width: 460px;
+      justify-self: end;
+      line-height: 1.7;
+    }
+
+    /* =========================================================================
+       01 / PROFILE — ASYMMETRIC ARCHITECTURAL BENTO MONOGRAPH
+       ========================================================================= */
+    .about-bento {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .bento-tile {
+      border-radius: 22px;
+      padding: 28px 30px;
+      border: 1px solid var(--hairline);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 0.55s var(--ease-expo), border-color 0.35s var(--ease-silk), box-shadow 0.5s var(--ease-silk);
+    }
+
+    .bento-tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--hairline-mid);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .bento-tile--statement {
+      grid-column: span 12;
+      background: var(--vellum);
+      padding: clamp(28px, 3.6vw, 44px) clamp(26px, 3.8vw, 46px);
+      border-left: 3px solid var(--emerald);
+    }
+
+    .bento-tile--identity {
+      grid-column: span 5;
+      background: linear-gradient(155deg, #FCFBF8 0%, #F5F1E9 100%);
+    }
+
+    .bento-tile--focus {
+      grid-column: span 7;
+      background: linear-gradient(155deg, #F5F9F7 0%, #EAF1EE 100%);
+    }
+
+    .bento-tile--location {
+      grid-column: span 5;
+      background: linear-gradient(155deg, #FAF6EE 0%, #F1E9DC 100%);
+    }
+
+    .bento-tile--hosting {
+      grid-column: span 7;
+      background: var(--vellum);
+    }
+
+    .bento-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-400);
+    }
+
+    .bento-statement {
+      font-size: clamp(1.38rem, 2.3vw, 2.02rem);
+      font-weight: 600;
+      line-height: 1.36;
+      letter-spacing: -0.026em;
+      color: var(--ink-950);
+      max-width: 960px;
+    }
+
+    .bento-statement em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.12em;
+      color: var(--emerald);
+    }
+
+    .bento-identity-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+
+    .bento-value {
+      font-size: clamp(1.16rem, 1.6vw, 1.42rem);
+      font-weight: 700;
+      letter-spacing: -0.024em;
+      color: var(--ink-950);
+      line-height: 1.28;
+    }
+
+    .bento-handle {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      font-weight: 600;
+    }
+
+    .focus-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .focus-pillar {
+      padding-left: 14px;
+      border-left: 1px solid var(--emerald-line);
+      font-size: 0.96rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink-950);
+      line-height: 1.35;
+    }
+
+    .focus-pillar:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .hosting-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hosting-token {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--ink-800);
+      background: var(--canvas);
+      border: 1px solid var(--hairline-mid);
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    /* =========================================================================
+       02 / ARCHIVE — ZERO TABS!
+       Part A: Two Flagship Petroleum & AI Architectural Plates (Live Visuals)
+       Part B: Software & Digital Systems Sculptural Interactive Ledger
+       ========================================================================= */
+    .archive-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--hairline-mid);
+    }
+
+    .archive-subhead {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-600);
+    }
+
+    .archive-subcount {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-400);
+    }
+
+    /* Highlight notice banner (only shown when user clicks a technology in Stack) */
+    .spotlight-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 20px;
+      margin-bottom: 28px;
+      border-radius: 14px;
+      background: var(--vellum);
+      border: 1px solid var(--emerald-line);
+      font-size: 0.88rem;
+      color: var(--ink-800);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .spotlight-bar.active {
+      display: flex;
+    }
+
+    .spotlight-bar strong {
+      color: var(--emerald);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .spotlight-clear {
+      background: transparent;
+      border: 1px solid var(--hairline-mid);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.25s, color 0.25s;
+    }
+
+    .spotlight-clear:hover {
+      border-color: var(--ink-950);
+      color: var(--ink-950);
+    }
+
+    /* Flagship Asymmetric Plates (Petroleum & AI) */
+    .flagship-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 28px;
+      margin-bottom: clamp(56px, 7vw, 88px);
+    }
+
+    .plate-outer {
+      padding: 9px;
+      border-radius: 26px;
+      background: rgba(19, 23, 21, 0.032);
+      border: 1px solid var(--hairline);
+      transition: transform 0.6s var(--ease-expo), border-color 0.4s var(--ease-silk), box-shadow 0.6s var(--ease-silk);
+    }
+
+    .plate-outer:hover {
+      transform: translateY(-4px);
+      border-color: var(--hairline-mid);
+      box-shadow: var(--shadow-float);
+    }
+
+    .plate-outer.is-spotlight {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 2px var(--emerald-soft), var(--shadow-float);
+    }
+
+    .plate-outer.is-dimmed {
+      opacity: 0.42;
+    }
+
+    .plate-core {
+      height: 100%;
+      border-radius: 18px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Distinct material tone per plate — NO repetitive colors */
+    .plate-core--petro {
+      background: linear-gradient(165deg, #F8FAF9 0%, #EEF3F1 100%);
+    }
+
+    .plate-core--esp {
+      background: linear-gradient(165deg, #FBF8F3 0%, #F2EBE0 100%);
+    }
+
+    .plate-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .plate-idx {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      color: var(--ink-400);
+    }
+
+    .status-signal {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-600);
+    }
+
+    .status-signal.is-live {
+      color: var(--emerald);
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(29, 88, 71, 0.18);
+      animation: livePulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes livePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.55; }
+    }
+
+    /* Interactive Engineering Schematic Viewport inside Flagship Plates */
+    .schematic-box {
+      width: 100%;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--hairline);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .schematic-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--ink-400);
+      background: rgba(252, 251, 248, 0.72);
+    }
+
+    .schematic-bar--top {
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .schematic-bar--bottom {
+      border-top: 1px solid var(--hairline);
+      justify-content: flex-end;
+    }
+
+    .schematic-stage {
+      width: 100%;
+      height: 142px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .plate-category {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--copper);
+      margin-bottom: 8px;
+    }
+
+    .plate-title {
+      font-size: clamp(1.32rem, 2vw, 1.68rem);
+      font-weight: 800;
+      letter-spacing: -0.028em;
+      line-height: 1.2;
+      color: var(--ink-950);
+      margin-bottom: 10px;
+    }
+
+    .plate-desc {
+      font-size: 0.94rem;
+      color: var(--ink-600);
+      line-height: 1.68;
+    }
+
+    .spec-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--ink-600);
+    }
+
+    .spec-inline span {
+      position: relative;
+    }
+
+    .spec-inline span:not(:last-child)::after {
+      content: "/";
+      margin-left: 14px;
+      color: var(--ink-300);
+    }
+
+    .plate-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .action-text {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-950);
+      background: none;
+      border: 0;
+      padding: 4px 0;
+      cursor: pointer;
+      white-space: nowrap;
+      position: relative;
+      transition: color 0.3s var(--ease-silk);
+    }
+
+    .action-text::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--hairline-strong);
+      transform-origin: left;
+      transition: background 0.3s var(--ease-silk), transform 0.4s var(--ease-expo);
+    }
+
+    .action-text:hover {
+      color: var(--emerald);
+    }
+
+    .action-text:hover::after {
+      background: var(--emerald);
+    }
+
+    .action-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .ext-link {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--emerald);
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      white-space: nowrap;
+      transition: border-color 0.3s var(--ease-silk), color 0.3s var(--ease-silk);
+    }
+
+    .ext-link:hover {
+      border-bottom-color: var(--emerald);
+      color: var(--ink-950);
+    }
+
+    /* Part B: Architectural Dossier Ledger for Web & Mobile Systems (Projects 03–06) */
+    .ledger {
+      border-top: 1px solid var(--hairline-strong);
+      background: var(--vellum);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1.35fr) minmax(0, 1.25fr) 128px 180px;
+      gap: 20px;
+      align-items: center;
+      padding: 26px 28px;
+      border-bottom: 1px solid var(--hairline);
+      cursor: pointer;
+      position: relative;
+      transition: background 0.4s var(--ease-silk), padding-left 0.45s var(--ease-expo), opacity 0.35s;
+    }
+
+    .ledger-row:last-child {
+      border-bottom: 0;
+    }
+
+    .ledger-row::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--emerald);
+      transform: scaleY(0);
+      transform-origin: center;
+      transition: transform 0.45s var(--ease-expo);
+    }
+
+    .ledger-row:hover {
+      background: #F4F1EA;
+      padding-left: 34px;
+    }
+
+    .ledger-row:hover::before {
+      transform: scaleY(1);
+    }
+
+    .ledger-row.is-spotlight {
+      background: rgba(29, 88, 71, 0.055);
+    }
+
+    .ledger-row.is-spotlight::before {
+      transform: scaleY(1);
+    }
+
+    .ledger-row.is-dimmed {
+      opacity: 0.38;
+    }
+
+    .ledger-num {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink-400);
+    }
+
+    .ledger-main-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-950);
+      margin-bottom: 4px;
+    }
+
+    .ledger-main-desc {
+      font-size: 0.87rem;
+      color: var(--ink-600);
+      line-height: 1.55;
+    }
+
+    .ledger-stack {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-600);
+      line-height: 1.6;
+    }
+
+    .ledger-actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* =========================================================================
+       03 / CAPABILITIES — ARCHITECTURAL MATRIX (NO REPETITIVE BOXES)
+       ========================================================================= */
+    .stack-matrix {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--hairline-strong);
+    }
+
+    .stack-col {
+      padding: 38px 36px 40px 0;
+      border-bottom: 1px solid var(--hairline);
+      transition: background 0.35s var(--ease-silk);
+    }
+
+    .stack-col:nth-child(even) {
+      padding-left: 42px;
+      padding-right: 0;
+      border-left: 1px solid var(--hairline);
+    }
+
+    .stack-num {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      color: var(--copper);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .stack-col h3 {
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: -0.024em;
+      color: var(--ink-950);
+      margin-bottom: 10px;
+    }
+
+    .stack-note {
+      font-size: 0.93rem;
+      color: var(--ink-600);
+      line-height: 1.68;
+      margin-bottom: 22px;
+      max-width: 470px;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-chip {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--ink-800);
+      background: rgba(252, 251, 248, 0.76);
+      border: 1px solid var(--hairline-mid);
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.35s var(--ease-expo), background 0.3s var(--ease-silk), border-color 0.3s var(--ease-silk), color 0.3s var(--ease-silk);
+    }
+
+    .skill-chip:hover {
+      background: var(--ink-950);
+      border-color: var(--ink-950);
+      color: var(--vellum);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================================================
+       04 / WORKFLOW — THREE-STAGE HORIZONTAL ARCHITECTURAL SEQUENCE
+       ========================================================================= */
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(24px, 3.5vw, 48px);
+    }
+
+    .workflow-step {
+      position: relative;
+      padding-top: 28px;
+      border-top: 1px solid var(--hairline-mid);
+      transition: border-color 0.4s var(--ease-silk);
+    }
+
+    .workflow-step::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 42px;
+      height: 2px;
+      background: var(--emerald);
+      transition: width 0.55s var(--ease-expo);
+    }
+
+    .workflow-step:hover::before {
+      width: 100%;
+    }
+
+    .workflow-num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 3.1rem;
+      line-height: 1;
+      color: var(--ink-300);
+      margin-bottom: 18px;
+      display: block;
+      transition: color 0.4s var(--ease-silk);
+    }
+
+    .workflow-step:hover .workflow-num {
+      color: var(--emerald);
+    }
+
+    .workflow-step h3 {
+      font-size: 1.24rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-950);
+      margin-bottom: 12px;
+    }
+
+    .workflow-step p {
+      font-size: 0.94rem;
+      color: var(--ink-600);
+      line-height: 1.72;
+    }
+
+    /* =========================================================================
+       UNIFIED BOTTOM CONTACT BAR (FOOTER)
+       ========================================================================= */
+    .footer-bar {
+      background: var(--travertine);
+      border-top: 1px solid var(--hairline-mid);
+      padding: 24px 0;
+    }
+
+    .footer-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 28px;
+    }
+
+    .footer-contact-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 22px;
+    }
+
+    .footer-contact-link {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 7px;
+      font-size: 0.85rem;
+      color: var(--ink-800);
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.25s var(--ease-silk), border-color 0.25s var(--ease-silk);
+    }
+
+    .footer-contact-link span.fc-label {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-400);
+    }
+
+    .footer-contact-link span.fc-val {
+      font-weight: 600;
+      color: var(--ink-950);
+    }
+
+    .footer-contact-link:hover {
+      border-bottom-color: var(--emerald);
+    }
+
+    .footer-contact-link:hover span.fc-val {
+      color: var(--emerald);
+    }
+
+    .footer-utils {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-util-btn {
+      background: none;
+      border: 0;
+      padding: 4px 0;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-600);
+      cursor: pointer;
+      transition: color 0.25s var(--ease-silk);
+    }
+
+    .footer-util-btn:hover {
+      color: var(--emerald);
+    }
+
+    /* =========================================================================
+       FOOTER
+       ========================================================================= */
+    footer {
+      background: var(--canvas);
+      padding: 40px 0 48px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-mark {
+      width: 26px;
+      height: 26px;
+    }
+
+    .footer-copy {
+      font-size: 0.84rem;
+      color: var(--ink-600);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.84rem;
+      color: var(--ink-600);
+    }
+
+    .footer-links a:hover,
+    .footer-top-btn:hover {
+      color: var(--emerald);
+    }
+
+    .footer-top-btn {
+      background: none;
+      border: 0;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-950);
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       SLIDE-OVER TECHNICAL DOSSIER DRAWER
+       ========================================================================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(19, 23, 21, 0.34);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: flex-end;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.4s var(--ease-silk), visibility 0.4s var(--ease-silk);
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .drawer-panel {
+      width: min(640px, 100%);
+      height: 100%;
+      background: var(--vellum);
+      border-left: 1px solid var(--hairline-mid);
+      box-shadow: -24px 0 80px rgba(19, 23, 21, 0.14);
+      padding: clamp(26px, 4vw, 44px);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateX(100%);
+      transition: transform 0.6s var(--ease-expo);
+    }
+
+    .drawer-backdrop.open .drawer-panel {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 24px;
+    }
+
+    .drawer-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .drawer-idx {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      color: var(--copper);
+    }
+
+    .drawer-title {
+      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+      font-weight: 800;
+      letter-spacing: -0.028em;
+      line-height: 1.18;
+      color: var(--ink-950);
+    }
+
+    .drawer-close {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-mid);
+      background: transparent;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-800);
+      cursor: pointer;
+      transition: border-color 0.25s, background 0.25s, color 0.25s;
+    }
+
+    .drawer-close:hover {
+      background: var(--ink-950);
+      border-color: var(--ink-950);
+      color: var(--vellum);
+    }
+
+    .drawer-specs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding: 18px 20px;
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      margin-bottom: 24px;
+    }
+
+    .drawer-spec-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-400);
+      margin-bottom: 5px;
+    }
+
+    .drawer-spec-val {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-950);
+    }
+
+    .drawer-desc {
+      font-size: 0.98rem;
+      color: var(--ink-600);
+      line-height: 1.75;
+      margin-bottom: 26px;
+    }
+
+    .drawer-sub {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--copper);
+      margin-bottom: 12px;
+    }
+
+    .drawer-highlights {
+      list-style: none;
+      border-top: 1px solid var(--hairline);
+      margin-bottom: 26px;
+    }
+
+    .drawer-highlights li {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr);
+      gap: 10px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 0.93rem;
+      color: var(--ink-800);
+      line-height: 1.6;
+    }
+
+    .drawer-highlights li span.num {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--emerald);
+      padding-top: 3px;
+    }
+
+    .drawer-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .drawer-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-800);
+      background: var(--canvas);
+      border: 1px solid var(--hairline-mid);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .drawer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .drawer-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline);
+      gap: 12px;
+    }
+
+    .drawer-step {
+      background: none;
+      border: 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-600);
+      cursor: pointer;
+      padding: 6px 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.25s, border-color 0.25s;
+    }
+
+    .drawer-step:hover {
+      color: var(--emerald);
+      border-bottom-color: var(--emerald);
+    }
+
+    /* =========================================================================
+       TOAST NOTIFICATION
+       ========================================================================= */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 16px);
+      z-index: 180;
+      background: var(--ink-950);
+      color: var(--vellum);
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-float);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s var(--ease-silk), transform 0.45s var(--ease-expo);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* =========================================================================
+       SCROLL REVEAL SYSTEM (Progressive — Never Breaks If JS Slow/Off)
+       ========================================================================= */
+    .js-ready .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s var(--ease-expo), transform 0.9s var(--ease-expo);
+    }
+
+    .js-ready .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js-ready .reveal { opacity: 1; transform: none; transition: none; }
+      .live-dot { animation: none; }
+      * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+
+    /* =========================================================================
+       RESPONSIVE BREAKPOINTS
+       Desktop (> 920px) preserved verbatim; Mobile (<= 768px) engineered as a
+       dedicated touch-first, native-feeling interface across 320px–430px.
+       ========================================================================= */
+    @media (max-width: 1120px) {
+      .depth-rail { display: none; }
+      .channels-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .ledger-row {
+        grid-template-columns: 52px minmax(0, 1.3fr) minmax(0, 1fr) 155px;
+      }
+      .ledger-status-col { display: none; }
+    }
+
+    @media (max-width: 920px) {
+      .hero { padding: 116px 0 68px; min-height: auto; }
+      .hero-inner,
+      .section-header,
+      .flagship-grid {
+        grid-template-columns: 1fr;
+      }
+      .bento-tile--identity,
+      .bento-tile--focus,
+      .bento-tile--location,
+      .bento-tile--hosting {
+        grid-column: span 12;
+      }
+      .section-note { justify-self: start; }
+      .instrument-core { min-height: 350px; }
+      .nav-links,
+      .nav-cta-desktop { display: none; }
+      .menu-pill { display: inline-flex; }
+      .stack-matrix { grid-template-columns: 1fr; }
+      .stack-col,
+      .stack-col:nth-child(even) {
+        padding: 32px 0;
+        border-left: 0;
+      }
+      .workflow-grid { grid-template-columns: 1fr; gap: 36px; }
+      .hero-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    /* Dedicated Mobile Interface Architecture (Phones & Compact Viewports) */
+    @media (max-width: 768px) {
+      html, body {
+        overflow-x: clip;
+        -webkit-tap-highlight-color: rgba(29, 88, 71, 0.08);
+      }
+
+      .container {
+        padding: 0 18px;
+      }
+
+      /* Floating Mobile Island Navigation */
+      .nav-shell {
+        top: max(10px, env(safe-area-inset-top));
+        padding: 0 12px;
+      }
+
+      .nav-island,
+      .nav-island.scrolled {
+        max-width: 100%;
+        padding: 7px 8px 7px 10px;
+        gap: 10px;
+        background: rgba(252, 251, 248, 0.90);
+      }
+
+      .brand {
+        gap: 9px;
+        min-width: 0;
+        flex: 1;
+      }
+
+      .brand-mark {
+        width: 32px;
+        height: 32px;
+        flex-shrink: 0;
+      }
+
+      .brand-meta {
+        min-width: 0;
+      }
+
+      .brand-name {
+        font-size: 0.82rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .brand-handle {
+        font-size: 0.6rem;
+        letter-spacing: 0.16em;
+      }
+
+      .menu-pill {
+        min-height: 40px;
+        padding: 0 16px;
+        flex-shrink: 0;
+        font-size: 0.78rem;
+      }
+
+      /* Full-Screen Frosted Mobile Index Sheet */
+      .mobile-overlay {
+        padding: 92px 22px max(32px, env(safe-area-inset-bottom));
+        justify-content: flex-start;
+        overflow-y: auto;
+      }
+
+      .mobile-nav-list {
+        max-width: 100%;
+        width: 100%;
+        gap: 2px;
+      }
+
+      .mobile-nav-item a {
+        min-height: 58px;
+        padding: 14px 4px;
+        font-size: clamp(1.35rem, 6.2vw, 1.65rem);
+        align-items: center;
+      }
+
+      /* Hero — Composed Mobile Vertical Rhythm */
+      .hero {
+        padding: 92px 0 56px;
+      }
+
+      .hero-inner {
+        gap: 32px;
+      }
+
+      .hero-kicker {
+        font-size: 0.65rem;
+        letter-spacing: 0.12em;
+        gap: 9px;
+        margin-bottom: 18px;
+        flex-wrap: wrap;
+      }
+
+      .hero-kicker-rule {
+        width: 20px;
+      }
+
+      .hero-title {
+        font-size: clamp(2.05rem, 9.2vw, 2.75rem);
+        line-height: 1.09;
+        letter-spacing: -0.032em;
+        margin-bottom: 18px;
+      }
+
+      .hero-subtitle {
+        font-size: 1.02rem;
+        line-height: 1.44;
+        margin-bottom: 12px;
+      }
+
+      .hero-desc {
+        font-size: 0.93rem;
+        line-height: 1.68;
+        margin-bottom: 26px;
+      }
+
+      /* Thumb-First Action Group */
+      .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 30px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 20px;
+        font-size: 0.88rem;
+      }
+
+      .hero-actions .btn-ghost-link {
+        justify-self: center;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 8px;
+        margin-top: 2px;
+        font-size: 0.84rem;
+      }
+
+      /* Clean 3-Column Mobile Summary Strip */
+      .hero-metrics {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0;
+        padding-top: 0;
+        border: 1px solid var(--hairline);
+        border-radius: 16px;
+        background: rgba(252, 251, 248, 0.78);
+        overflow: hidden;
+      }
+
+      .metric {
+        padding: 14px 10px;
+        border-left: 0;
+        border-bottom: 0;
+        text-align: center;
+      }
+
+      .metric + .metric {
+        border-left: 1px solid var(--hairline);
+      }
+
+      .metric:first-child {
+        padding-left: 10px;
+      }
+
+      .metric-val {
+        font-size: 1.38rem;
+      }
+
+      .metric-label {
+        font-size: 0.71rem;
+        margin-top: 4px;
+      }
+
+      /* Compact Mobile Raven Instrument Plate */
+      .instrument-outer {
+        padding: 7px;
+        border-radius: 22px;
+      }
+
+      .instrument-core {
+        min-height: auto;
+        padding: 18px 18px 16px;
+        border-radius: 16px;
+      }
+
+      .instrument-core::before {
+        inset: 10px;
+        border-radius: 11px;
+      }
+
+      .raven-stage {
+        max-width: 188px;
+        margin: 14px auto;
+      }
+
+      .coord-strip {
+        font-size: 0.6rem;
+        margin-bottom: 8px;
+      }
+
+      .instrument-head,
+      .instrument-foot {
+        font-size: 0.63rem;
+        letter-spacing: 0.11em;
+      }
+
+      /* Section Rhythm & Editorial Hierarchy */
+      .band {
+        padding: 58px 0;
+      }
+
+      .section-header {
+        gap: 14px;
+        margin-bottom: 30px;
+      }
+
+      .section-index {
+        font-size: 0.68rem;
+        margin-bottom: 10px;
+      }
+
+      .section-title {
+        font-size: clamp(1.65rem, 7.6vw, 2.2rem);
+        line-height: 1.14;
+      }
+
+      .section-note {
+        font-size: 0.92rem;
+        line-height: 1.64;
+      }
+
+      .hero-about-wrap {
+        margin-top: 32px;
+        padding-top: 24px;
+      }
+
+      /* 01 / Profile Bento inside Hero (Mobile) */
+      .about-bento {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .bento-tile,
+      .bento-tile--statement,
+      .bento-tile--identity,
+      .bento-tile--focus,
+      .bento-tile--location,
+      .bento-tile--hosting {
+        grid-column: span 1;
+        padding: 20px 18px;
+        border-radius: 18px;
+        gap: 12px;
+      }
+
+      .bento-statement {
+        font-size: 1.18rem;
+        line-height: 1.44;
+      }
+
+      .bento-value {
+        font-size: 1.1rem;
+      }
+
+      .focus-pillars {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .focus-pillar {
+        padding-left: 12px;
+        border-left: 2px solid var(--emerald-line);
+        font-size: 0.92rem;
+      }
+
+      .focus-pillar:first-child {
+        padding-left: 12px;
+        border-left: 2px solid var(--emerald-line);
+      }
+
+      .hosting-token {
+        font-size: 0.72rem;
+        padding: 6px 12px;
+      }
+
+      /* 02 / Archive — Spotlight Banner & Subheaders */
+      .archive-label-row {
+        padding-bottom: 12px;
+        margin-bottom: 18px;
+        gap: 10px;
+      }
+
+      .archive-subhead,
+      .archive-subcount {
+        font-size: 0.66rem;
+        letter-spacing: 0.12em;
+      }
+
+      .spotlight-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 14px 16px;
+        margin-bottom: 22px;
+        font-size: 0.85rem;
+      }
+
+      .spotlight-clear {
+        min-height: 42px;
+        width: 100%;
+      }
+
+      /* Flagship Plates (01 & 02) */
+      .flagship-grid {
+        gap: 18px;
+        margin-bottom: 42px;
+      }
+
+      .plate-outer {
+        padding: 6px;
+        border-radius: 22px;
+      }
+
+      .plate-core {
+        padding: 18px 16px;
+        border-radius: 16px;
+        gap: 16px;
+      }
+
+      .plate-top {
+        flex-wrap: wrap;
+        gap: 6px 12px;
+        padding-bottom: 12px;
+      }
+
+      .plate-idx {
+        font-size: 0.67rem;
+        letter-spacing: 0.1em;
+      }
+
+      .schematic-box {
+        margin: 14px 0 16px !important;
+        border-radius: 12px;
+      }
+
+      .schematic-bar {
+        flex-wrap: wrap;
+        gap: 3px 10px;
+        padding: 7px 11px;
+        font-size: 0.58rem;
+        letter-spacing: 0.07em;
+      }
+
+      .schematic-stage {
+        height: 122px;
+      }
+
+      .plate-category {
+        font-size: 0.66rem;
+        margin-bottom: 6px;
+      }
+
+      .plate-title {
+        font-size: 1.28rem;
+        line-height: 1.22;
+        margin-bottom: 8px;
+      }
+
+      .plate-desc {
+        font-size: 0.9rem;
+        line-height: 1.62;
+      }
+
+      .spec-inline {
+        gap: 5px 10px;
+        padding-top: 12px;
+        font-size: 0.69rem;
+      }
+
+      .spec-inline span:not(:last-child)::after {
+        margin-left: 10px;
+      }
+
+      .plate-foot {
+        padding-top: 10px;
+        gap: 6px 16px;
+      }
+
+      .action-text,
+      .ext-link {
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .action-text::after {
+        bottom: 7px;
+      }
+
+      .action-links {
+        gap: 16px;
+      }
+
+      /* Web & Mobile Ledger (03–06) -> Native Stacked Mobile Project Cards */
+      .ledger {
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        overflow: visible;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .ledger-row {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        grid-template-areas:
+          "num status"
+          "main main"
+          "stack stack"
+          "actions actions";
+        gap: 10px 12px;
+        align-items: center;
+        padding: 18px 16px 12px;
+        background: var(--vellum);
+        border: 1px solid var(--hairline);
+        border-radius: 18px;
+        box-shadow: var(--shadow-soft);
+        overflow: hidden;
+      }
+
+      .ledger-row:last-child {
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .ledger-row > .ledger-num {
+        grid-area: num;
+        font-size: 0.76rem;
+        color: var(--copper);
+      }
+
+      .ledger-row > div:nth-child(2) {
+        grid-area: main;
+      }
+
+      .ledger-main-title {
+        font-size: 1.12rem;
+        margin-bottom: 5px;
+      }
+
+      .ledger-main-desc {
+        font-size: 0.88rem;
+        line-height: 1.58;
+      }
+
+      .ledger-row > .ledger-stack {
+        grid-area: stack;
+        grid-column: 1 / -1;
+        padding-top: 10px;
+        border-top: 1px solid var(--hairline);
+        font-size: 0.69rem;
+      }
+
+      .ledger-row > .ledger-status-col {
+        grid-area: status;
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .ledger-row > .ledger-actions {
+        grid-area: actions;
+        grid-column: 1 / -1;
+        justify-content: space-between;
+        padding-top: 6px;
+        border-top: 1px solid var(--hairline);
+        gap: 14px;
+      }
+
+      /* 03 / Capabilities — Mobile Modular Cards */
+      .stack-matrix {
+        border-top: 0;
+        gap: 14px;
+      }
+
+      .stack-col,
+      .stack-col:nth-child(even) {
+        padding: 20px 18px;
+        background: rgba(252, 251, 248, 0.78);
+        border: 1px solid var(--hairline);
+        border-radius: 18px;
+      }
+
+      .stack-col h3 {
+        font-size: 1.16rem;
+        margin-bottom: 8px;
+      }
+
+      .stack-note {
+        font-size: 0.89rem;
+        line-height: 1.62;
+        margin-bottom: 16px;
+      }
+
+      .skill-list {
+        gap: 8px;
+      }
+
+      .skill-chip {
+        min-height: 38px;
+        padding: 7px 14px;
+        font-size: 0.74rem;
+      }
+
+      /* 04 / Workflow */
+      .workflow-grid {
+        gap: 28px;
+      }
+
+      .workflow-step {
+        padding-top: 20px;
+      }
+
+      .workflow-num {
+        font-size: 2.35rem;
+        margin-bottom: 10px;
+      }
+
+      .workflow-step h3 {
+        font-size: 1.14rem;
+        margin-bottom: 8px;
+      }
+
+      .workflow-step p {
+        font-size: 0.91rem;
+        line-height: 1.66;
+      }
+
+      /* Unified Bottom Contact Bar (Mobile) */
+      .footer-bar {
+        padding: 22px 0 max(24px, env(safe-area-inset-bottom));
+      }
+
+      .footer-bar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .footer-contact-strip {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2px;
+        padding: 10px 0;
+        border-top: 1px solid var(--hairline);
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .footer-contact-link {
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 0;
+      }
+
+      .footer-utils {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .footer-util-btn {
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+      }
+
+      .footer-copy {
+        font-size: 0.8rem;
+        line-height: 1.5;
+      }
+
+      .footer-links {
+        width: 100%;
+        gap: 6px 18px;
+        padding-top: 14px;
+        border-top: 1px solid var(--hairline);
+      }
+
+      .footer-links a,
+      .footer-top-btn {
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        font-size: 0.82rem;
+      }
+
+      /* Technical Dossier Drawer -> Native Mobile Bottom Sheet */
+      .drawer-backdrop {
+        align-items: flex-end;
+        justify-content: center;
+      }
+
+      .drawer-panel {
+        width: 100%;
+        height: auto;
+        max-height: 91dvh;
+        border-left: 0;
+        border-top: 1px solid var(--hairline-mid);
+        border-radius: 24px 24px 0 0;
+        padding: 14px 20px max(22px, env(safe-area-inset-bottom));
+        box-shadow: 0 -20px 60px rgba(19, 23, 21, 0.18);
+        transform: translateY(100%);
+      }
+
+      .drawer-backdrop.open .drawer-panel {
+        transform: translateY(0);
+      }
+
+      .drawer-panel::before {
+        content: "";
+        display: block;
+        width: 40px;
+        height: 4px;
+        border-radius: 99px;
+        background: var(--hairline-mid);
+        margin: 0 auto 16px;
+        flex-shrink: 0;
+      }
+
+      .drawer-head {
+        padding-bottom: 16px;
+        margin-bottom: 18px;
+        gap: 12px;
+      }
+
+      .drawer-title {
+        font-size: 1.38rem;
+      }
+
+      .drawer-close {
+        min-height: 40px;
+        padding: 0 16px;
+        flex-shrink: 0;
+      }
+
+      .drawer-specs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 14px 16px;
+        margin-bottom: 18px;
+      }
+
+      .drawer-specs > div:last-child {
+        grid-column: 1 / -1;
+        padding-top: 10px;
+        border-top: 1px solid var(--hairline);
+      }
+
+      .drawer-desc {
+        font-size: 0.93rem;
+        line-height: 1.68;
+        margin-bottom: 20px;
+      }
+
+      .drawer-highlights {
+        margin-bottom: 20px;
+      }
+
+      .drawer-highlights li {
+        font-size: 0.89rem;
+        padding: 11px 0;
+      }
+
+      .drawer-actions {
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .drawer-actions .btn {
+        width: 100%;
+        min-height: 48px;
+      }
+
+      .drawer-nav {
+        padding-top: 14px;
+      }
+
+      .drawer-step {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        font-size: 0.82rem;
+      }
+
+      .toast {
+        bottom: max(18px, env(safe-area-inset-bottom));
+        max-width: calc(100vw - 32px);
+        text-align: center;
+      }
+    }
+
+    /* Ultra-Compact Phones (320px–360px, e.g., iPhone SE 1st Gen / Small Android) */
+    @media (max-width: 360px) {
+      .container {
+        padding: 0 14px;
+      }
+
+      .nav-shell {
+        padding: 0 10px;
+      }
+
+      .brand-name {
+        font-size: 0.75rem;
+      }
+
+      .menu-pill {
+        padding: 0 12px;
+        font-size: 0.74rem;
+      }
+
+      .hero-title {
+        font-size: 1.92rem;
+      }
+
+      .metric {
+        padding: 12px 6px;
+      }
+
+      .metric:first-child {
+        padding-left: 6px;
+      }
+
+      .metric-val {
+        font-size: 1.24rem;
+      }
+
+      .metric-label {
+        font-size: 0.66rem;
+      }
+
+      .plate-outer {
+        padding: 5px;
+      }
+
+      .plate-core {
+        padding: 15px 13px;
+      }
+
+      .schematic-stage {
+        height: 110px;
+      }
+
+      .channel-row {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        gap: 3px;
+        padding: 14px 15px;
+        min-height: auto;
+      }
+
+      .channel-label,
+      .channel-value,
+      .channel-action {
+        grid-column: 1;
+        grid-row: auto;
+      }
+
+      .channel-action {
+        margin-top: 3px;
+      }
+
+      .drawer-specs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Touch Phones: Prevent Sticky Hover Offset & Add Tactile Active Feedback */
+    @media (hover: none) and (max-width: 768px) {
+      .bento-tile:hover,
+      .channel-card:hover,
+      .plate-outer:hover,
+      .btn:hover,
+      .skill-chip:hover {
+        transform: none;
+      }
+      .channel-card:active {
+        transform: scale(0.985);
+      }
+      .ledger-row:hover {
+        padding-left: 16px;
+        background: var(--vellum);
+      }
+      .dossier-row:hover {
+        padding-left: 0;
+        background: transparent;
+      }
+      .channel-row:hover {
+        padding-left: inherit;
+        background: transparent;
+      }
+      .ledger-row:active,
+      .channel-row:active {
+        background: #F4F1EA;
+      }
+      .plate-outer:active {
+        transform: scale(0.99);
+      }
+    }
+  </style>
+</head>
+<body>
+  <script>document.documentElement.classList.add("js-ready");</script>
+  <a href="#projects" class="skip-link">Skip to projects</a>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Minimal Scroll Progress Hairline (Desktop) -->
+  <aside class="depth-rail" aria-hidden="true">
+    <div class="depth-track"><div class="depth-fill" id="depthFill"></div></div>
+  </aside>
+
+  <!-- Floating Glass Island Navigation -->
+  <div class="nav-shell">
+    <header class="nav-island" id="navIsland">
+      <a href="#top" class="brand" aria-label="Home — Hussein Abdullah Yaqoub (Uvvvo)">
+        <span class="brand-mark" aria-hidden="true">
+          <!-- Exact geometric paths from logo.svg adapted for light architectural surface -->
+          <svg viewBox="0 0 1410 1348" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 1394,928 L 1157,827 L 967,861 L 895,1041 L 970,1224 L 1001,1205 L 943,1035 L 1118,1141 L 1223,1079 L 1070,965 L 1289,1028 L 1174,895 Z" fill="#131715" fill-rule="evenodd"/>
+            <path d="M 380,505 L 459,584 L 468,665 L 342,921 L 432,874 L 381,1024 L 423,1230 L 462,1253 L 426,1053 L 454,984 L 496,1201 L 531,1115 L 678,1346 L 634,1064 L 781,849 L 809,732 L 839,915 L 917,754 L 903,609 L 786,553 L 821,632 L 650,556 L 743,682 L 644,876 L 647,725 L 565,841 L 607,1028 L 536,925 L 516,974 L 498,836 L 520,773 L 435,824 L 508,676 L 487,574 L 424,515 Z" fill="#131715" fill-rule="evenodd"/>
+            <path d="M 1029,456 L 886,536 L 927,607 L 958,742 L 1079,792 L 989,564 L 1130,643 Z" fill="#131715" fill-rule="evenodd"/>
+            <path d="M 585,394 L 485,388 L 247,404 L 83,462 L 199,475 L 522,468 L 481,440 Z" fill="#131715" fill-rule="evenodd"/>
+            <path d="M 665,327 L 718,335 L 812,289 L 735,373 L 791,454 L 844,481 L 1006,432 L 943,358 L 1081,412 L 940,248 L 779,248 L 717,320 Z" fill="#131715" fill-rule="evenodd"/>
+            <path d="M 702,211 L 700,211 L 688,217 L 611,248 L 629,279 L 655,291 L 667,290 L 699,283 L 719,240 L 717,234 Z" fill="#131715" fill-rule="evenodd"/>
+            <path d="M 608,376 L 506,325 L 340,324 L 270,283 L 358,279 L 296,264 L 457,212 L 432,199 L 239,237 L 256,252 L 98,327 L 29,413 L 0,490 L 75,436 L 241,379 L 482,364 Z" fill="#131715" fill-rule="evenodd"/>
+            <path d="M 420,134 L 396,182 L 504,128 L 477,178 L 555,222 L 759,141 L 881,135 L 742,95 L 841,40 L 1110,186 L 1066,204 L 1238,464 L 1171,448 L 1290,750 L 1409,860 L 1409,806 L 1323,726 L 1235,506 L 1325,524 L 1126,225 L 1202,193 L 850,1 L 576,35 Z" fill="#131715" fill-rule="evenodd"/>
+            <path d="M 779,939 L 709,1075 L 735,1246 L 836,1065 L 863,966 L 801,1048 Z" fill="#1D5847" fill-rule="evenodd"/>
+            <path d="M 565,842 L 536,924 L 607,1027 Z" fill="#1D5847" fill-rule="evenodd"/>
+            <path d="M 1170,686 L 1190,777 L 1409,864 L 1402,854 L 1292,753 Z" fill="#1D5847" fill-rule="evenodd"/>
+            <path d="M 566,621 L 577,731 L 565,840 L 647,724 Z" fill="#1D5847" fill-rule="evenodd"/>
+            <path d="M 989,563 L 1114,725 L 1130,645 Z" fill="#1D5847" fill-rule="evenodd"/>
+            <path d="M 599,463 L 747,543 L 736,498 L 849,542 L 752,398 L 651,394 Z" fill="#1D5847" fill-rule="evenodd"/>
+            <path d="M 812,290 L 718,336 L 664,328 L 623,328 L 744,388 L 734,373 Z" fill="#1D5847" fill-rule="evenodd"/>
+            <path d="M 941,248 L 991,307 L 1077,302 Z" fill="#1D5847" fill-rule="evenodd"/>
+            <path d="M 497,249 L 461,215 L 455,213 L 297,264 L 359,279 L 404,281 L 403,284 L 369,303 L 468,282 Z" fill="#1D5847" fill-rule="evenodd"/>
+            <path d="M 712,161 L 834,215 L 908,204 L 804,141 L 759,142 Z" fill="#1D5847" fill-rule="evenodd"/>
+          </svg>
+        </span>
+        <span class="brand-meta">
+          <span class="brand-name">Hussein Abdullah Yaqoub</span>
+          <span class="brand-handle">UVVVO</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#top" data-section="top">About</a>
+        <a href="#projects" data-section="projects">Projects</a>
+        <a href="#stack" data-section="stack">Stack</a>
+        <a href="#contact" data-section="contact">Contact</a>
+      </nav>
+
+      <div class="nav-end">
+        <a class="nav-cta nav-cta-desktop" href="https://github.com/Uvvvo" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button type="button" class="menu-pill" id="menuToggle" aria-expanded="false" aria-controls="mobileOverlay">Menu</button>
+      </div>
+    </header>
+  </div>
+
+  <!-- Full-Screen Frosted Mobile Navigation -->
+  <div class="mobile-overlay" id="mobileOverlay" aria-hidden="true">
+    <nav class="mobile-nav-list" aria-label="Mobile navigation">
+      <div class="mobile-nav-item"><a href="#top">About <span class="idx">01</span></a></div>
+      <div class="mobile-nav-item"><a href="#projects">Projects <span class="idx">02</span></a></div>
+      <div class="mobile-nav-item"><a href="#stack">Stack <span class="idx">03</span></a></div>
+      <div class="mobile-nav-item"><a href="#contact">Contact <span class="idx">04</span></a></div>
+      <div class="mobile-nav-item"><a href="https://github.com/Uvvvo" target="_blank" rel="noopener noreferrer">GitHub <span class="idx">Uvvvo</span></a></div>
+    </nav>
+  </div>
+
+  <main>
+    <!-- =======================================================================
+         HERO SECTION (Includes Integrated About Me Bento)
+         ======================================================================= -->
+    <section id="top" class="hero" data-depth="00">
+      <canvas id="contourCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+      <div class="container">
+        <div class="hero-inner">
+          <div>
+            <div class="hero-kicker hero-stagger">
+              <span class="hero-kicker-rule" aria-hidden="true"></span>
+              <span>Petroleum Engineer &amp; Software Developer</span>
+            </div>
+
+            <h1 class="hero-title">
+              <span class="line-mask"><span class="line-inner">Petroleum <em>engineering</em></span></span>
+              <span class="line-mask"><span class="line-inner">&amp; software systems</span></span>
+            </h1>
+
+            <div class="hero-desc hero-stagger">
+              <p style="margin-bottom: 12px;">
+                I&rsquo;m Hussain Abdullah Yaqoub, a Petroleum Engineer, Full-Stack Software Developer, and AI practitioner building under the personal brand Uvvvo.
+              </p>
+              <p>
+                I bridge the gap between energy engineering and modern software development by creating interactive web platforms, applications, and intelligent engineering tools. My work focuses on turning complex technical and field challenges into practical, reliable, and user-focused digital solutions.
+              </p>
+            </div>
+
+            <div class="hero-actions hero-stagger">
+              <a href="#projects" class="btn btn-primary magnetic">View Projects</a>
+              <a href="#contact" class="btn magnetic">Contact</a>
+            </div>
+
+            <div class="hero-metrics hero-stagger" aria-label="Portfolio summary">
+              <div class="metric">
+                <div class="metric-val" data-count="6" data-pad="2">06</div>
+                <div class="metric-label">Projects</div>
+              </div>
+              <div class="metric">
+                <div class="metric-val is-accent" data-count="3" data-pad="2">03</div>
+                <div class="metric-label">Live Demos</div>
+              </div>
+              <div class="metric">
+                <div class="metric-val" data-count="2" data-pad="2">02</div>
+                <div class="metric-label">Petroleum &amp; AI</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Double-Bezel Machined Vellum Identity Instrument -->
+          <aside class="instrument-outer hero-stagger" aria-label="Uvvvo Logo">
+            <div class="instrument-core" id="ravenInstrument" role="button" tabindex="0" aria-label="Animate Uvvvo Raven Logo">
+              <div class="raven-aura" aria-hidden="true"></div>
+              <div class="instrument-sheen" id="ravenSheen" aria-hidden="true"></div>
+              <canvas id="ravenFxCanvas" class="raven-fx-canvas" aria-hidden="true"></canvas>
+
+              <div class="raven-stage" style="margin: auto;">
+                <svg id="heroRavenSvg" class="raven-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1410 1348" role="img" aria-label="Uvvvo Geometric Raven Logo">
+                  <g id="ravenBodyGroup">
+                    <path class="facet-base" data-part="wing-lower" d="M 1394,928 L 1157,827 L 967,861 L 895,1041 L 970,1224 L 1001,1205 L 943,1035 L 1118,1141 L 1223,1079 L 1070,965 L 1289,1028 L 1174,895 Z" fill="#171C1A" fill-rule="evenodd" />
+                    <path class="facet-base" data-part="chest" d="M 380,505 L 459,584 L 468,665 L 342,921 L 432,874 L 381,1024 L 423,1230 L 462,1253 L 426,1053 L 454,984 L 496,1201 L 531,1115 L 678,1346 L 634,1064 L 781,849 L 809,732 L 839,915 L 917,754 L 903,609 L 786,553 L 821,632 L 650,556 L 743,682 L 644,876 L 647,725 L 565,841 L 607,1028 L 536,925 L 516,974 L 498,836 L 520,773 L 435,824 L 508,676 L 487,574 L 424,515 Z" fill="#171C1A" fill-rule="evenodd" />
+                    <path class="facet-base" data-part="neck-back" d="M 1029,456 L 886,536 L 927,607 L 958,742 L 1079,792 L 989,564 L 1130,643 Z" fill="#171C1A" fill-rule="evenodd" />
+                    <path class="facet-base" data-part="lower-beak" d="M 585,394 L 485,388 L 247,404 L 83,462 L 199,475 L 522,468 L 481,440 Z" fill="#171C1A" fill-rule="evenodd" />
+                    <path class="facet-base" data-part="temple" d="M 665,327 L 718,335 L 812,289 L 735,373 L 791,454 L 844,481 L 1006,432 L 943,358 L 1081,412 L 940,248 L 779,248 L 717,320 Z" fill="#171C1A" fill-rule="evenodd" />
+                    <path class="facet-base" data-part="eye" d="M 702,211 L 700,211 L 688,217 L 611,248 L 629,279 L 655,291 L 667,290 L 699,283 L 719,240 L 717,234 Z" fill="#171C1A" fill-rule="evenodd" />
+                    <path class="facet-base" data-part="upper-beak" d="M 608,376 L 506,325 L 340,324 L 270,283 L 358,279 L 296,264 L 457,212 L 432,199 L 239,237 L 256,252 L 98,327 L 29,413 L 0,490 L 75,436 L 241,379 L 482,364 Z" fill="#171C1A" fill-rule="evenodd" />
+                    <path class="facet-base" data-part="crown" d="M 420,134 L 396,182 L 504,128 L 477,178 L 555,222 L 759,141 L 881,135 L 742,95 L 841,40 L 1110,186 L 1066,204 L 1238,464 L 1171,448 L 1290,750 L 1409,860 L 1409,806 L 1323,726 L 1235,506 L 1325,524 L 1126,225 L 1202,193 L 850,1 L 576,35 Z" fill="#171C1A" fill-rule="evenodd" />
+                    <path class="facet-accent" data-part="shard-1" d="M 779,939 L 709,1075 L 735,1246 L 836,1065 L 863,966 L 801,1048 Z" fill="#1D5847" fill-rule="evenodd" />
+                    <path class="facet-accent" data-part="shard-2" d="M 565,842 L 536,924 L 607,1027 Z" fill="#1D5847" fill-rule="evenodd" />
+                    <path class="facet-accent" data-part="shard-3" d="M 1170,686 L 1190,777 L 1409,864 L 1402,854 L 1292,753 Z" fill="#1D5847" fill-rule="evenodd" />
+                    <path class="facet-accent" data-part="shard-4" d="M 566,621 L 577,731 L 565,840 L 647,724 Z" fill="#1D5847" fill-rule="evenodd" />
+                    <path class="facet-accent" data-part="shard-5" d="M 989,563 L 1114,725 L 1130,645 Z" fill="#1D5847" fill-rule="evenodd" />
+                    <path class="facet-accent" data-part="shard-6" d="M 599,463 L 747,543 L 736,498 L 849,542 L 752,398 L 651,394 Z" fill="#1D5847" fill-rule="evenodd" />
+                    <path class="facet-accent" data-part="under-eye" d="M 812,290 L 718,336 L 664,328 L 623,328 L 744,388 L 734,373 Z" fill="#1D5847" fill-rule="evenodd" />
+                    <path class="facet-accent" data-part="shard-8" d="M 941,248 L 991,307 L 1077,302 Z" fill="#1D5847" fill-rule="evenodd" />
+                    <path class="facet-accent" data-part="beak-crest" d="M 497,249 L 461,215 L 455,213 L 297,264 L 359,279 L 404,281 L 403,284 L 369,303 L 468,282 Z" fill="#1D5847" fill-rule="evenodd" />
+                    <path class="facet-accent" data-part="brow" d="M 712,161 L 834,215 L 908,204 L 804,141 L 759,142 Z" fill="#1D5847" fill-rule="evenodd" />
+                  </g>
+                </svg>
+              </div>
+
+              <div class="instrument-foot" style="justify-content: flex-end;">
+                <span>uvvvo.github.io</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         01 / PROJECTS — SELECTED WORK
+         ======================================================================= -->
+    <section id="projects" class="band band--travertine" data-depth="01">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-index">01 / Projects</span>
+            <h2 class="section-title">Selected <em>Work</em></h2>
+          </div>
+        </div>
+
+        <div class="spotlight-bar" id="spotlightBar" role="status" aria-live="polite">
+          <span>Filtered highlight: <strong id="spotlightSkill"></strong></span>
+          <button type="button" class="spotlight-clear" id="clearSpotlightBtn">Clear</button>
+        </div>
+
+        <!-- Petroleum Engineering & Applied AI -->
+        <div class="archive-label-row reveal">
+          <span class="archive-subhead">Petroleum &amp; AI</span>
+          <span class="archive-subcount">01 — 02</span>
+        </div>
+
+        <div class="flagship-grid reveal">
+          <!-- Project 01: PetroCement Hub (CemePetro) -->
+          <article class="plate-outer project-item" data-id="petrocement">
+            <div class="plate-core plate-core--petro" tabindex="0" role="button" aria-label="Open details for PetroCement Hub (CemePetro)">
+              <div>
+                <div class="plate-top">
+                  <span class="plate-idx">01</span>
+                  <span class="status-signal is-live"><span class="live-dot" aria-hidden="true"></span>Live</span>
+                </div>
+
+                <!-- Wellbore Casing & Hydraulic Gradient Schematic -->
+                <div class="schematic-box" id="wellboreBox" style="margin: 18px 0 22px;" aria-hidden="true">
+                  <div class="schematic-bar schematic-bar--top">
+                    <span>API RP 65-2</span>
+                    <span>API TR 10TR2</span>
+                  </div>
+                  <div class="schematic-stage">
+                    <svg viewBox="0 0 520 142" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+                      <g stroke="#131715" stroke-opacity="0.09" stroke-width="1" fill="none">
+                        <path d="M 0,28 Q 130,20 260,30 T 520,24" />
+                        <path d="M 0,64 Q 140,74 260,62 T 520,70" />
+                        <path d="M 0,102 Q 160,92 260,106 T 520,98" />
+                        <path d="M 0,128 Q 150,134 260,124 T 520,130" />
+                      </g>
+                      <g stroke="#1D5847" stroke-opacity="0.4" stroke-width="1">
+                        <line x1="22" y1="22" x2="32" y2="22" />
+                        <line x1="22" y1="48" x2="36" y2="48" />
+                        <line x1="22" y1="74" x2="32" y2="74" />
+                        <line x1="22" y1="100" x2="36" y2="100" />
+                        <line x1="22" y1="126" x2="32" y2="126" />
+                      </g>
+                      <rect x="224" y="10" width="72" height="122" fill="#1D5847" fill-opacity="0.09" stroke="#1D5847" stroke-opacity="0.38" stroke-width="1" />
+                      <rect x="240" y="10" width="40" height="122" fill="#FCFBF8" stroke="#131715" stroke-opacity="0.58" stroke-width="1.2" />
+                      <line x1="260" y1="10" x2="260" y2="132" stroke="#1D5847" stroke-width="1.2" stroke-dasharray="4 4" />
+                      <path id="hydroCurve" d="M 332,16 C 356,46 396,80 458,128" fill="none" stroke="#1D5847" stroke-width="1.6" />
+                      <path d="M 332,16 C 348,54 378,90 422,128" fill="none" stroke="#996537" stroke-width="1.2" stroke-dasharray="3 3" />
+                      <g id="wellboreProbe" style="transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);">
+                        <line x1="44" y1="72" x2="492" y2="72" stroke="#1D5847" stroke-opacity="0.48" stroke-width="1" />
+                        <circle cx="260" cy="72" r="4.5" fill="#1D5847" />
+                        <circle cx="386" cy="72" r="3.2" fill="#996537" />
+                      </g>
+                    </svg>
+                  </div>
+                </div>
+
+                <h3 class="plate-title">PetroCement Hub (CemePetro)</h3>
+                <p class="plate-desc">
+                  Web platform for oil-well cementing job design, hydraulic simulation, gas migration modeling, and 3D wellbore visualization.
+                </p>
+              </div>
+
+              <div>
+                <div class="spec-inline">
+                  <span>Three.js</span>
+                  <span>AI</span>
+                  <span>Hydraulic Simulation</span>
+                  <span>Vercel</span>
+                </div>
+                <div class="plate-foot">
+                  <button type="button" class="action-text" data-open="petrocement">Details</button>
+                  <div class="action-links">
+                    <a class="ext-link" href="https://petrocement-hub-five.vercel.app/" target="_blank" rel="noopener noreferrer" data-stop-card="true">Live Demo</a>
+                    <a class="ext-link" href="https://github.com/Uvvvo/CemePetro" target="_blank" rel="noopener noreferrer" data-stop-card="true">GitHub</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 02: ESP Sentinel Pro -->
+          <article class="plate-outer project-item" data-id="esp-sentinel">
+            <div class="plate-core plate-core--esp" tabindex="0" role="button" aria-label="Open details for ESP Sentinel Pro">
+              <div>
+                <div class="plate-top">
+                  <span class="plate-idx">02</span>
+                  <span class="status-signal">Completed</span>
+                </div>
+
+                <!-- 19-Sensor Operational Telemetry Canvas -->
+                <div class="schematic-box" style="margin: 18px 0 22px;" aria-hidden="true">
+                  <div class="schematic-bar schematic-bar--top">
+                    <span>19 Sensors</span>
+                    <span>~15M Data Points</span>
+                  </div>
+                  <div class="schematic-stage">
+                    <canvas id="espCanvas" style="width: 100%; height: 100%; display: block;"></canvas>
+                  </div>
+                </div>
+
+                <h3 class="plate-title">ESP Sentinel Pro</h3>
+                <p class="plate-desc">
+                  AI predictive maintenance platform for Electric Submersible Pumps (ESP) using ML and DL models with live sensor telemetry and bilingual diagnostic reports.
+                </p>
+              </div>
+
+              <div>
+                <div class="spec-inline">
+                  <span>Python</span>
+                  <span>AI</span>
+                  <span>ML / DL</span>
+                  <span>Telemetry</span>
+                </div>
+                <div class="plate-foot">
+                  <button type="button" class="action-text" data-open="esp-sentinel">Details</button>
+                  <div class="action-links">
+                    <a class="ext-link" href="https://github.com/Uvvvo" target="_blank" rel="noopener noreferrer" data-stop-card="true">GitHub</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Web & Mobile -->
+        <div class="archive-label-row reveal">
+          <span class="archive-subhead">Web &amp; Mobile</span>
+          <span class="archive-subcount">03 — 06</span>
+        </div>
+
+        <div class="ledger reveal" id="softwareLedger">
+          <!-- Populated from PROJECTS data (03–06) -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         02 / TECHNICAL STACK — PALE MINERAL MIST BAND
+         ======================================================================= -->
+    <section id="stack" class="band band--mist" data-depth="02">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-index">02 / Stack</span>
+            <h2 class="section-title">Technical <em>Stack</em></h2>
+          </div>
+          <p class="section-note">Select a technology to highlight matching projects.</p>
+        </div>
+
+        <div class="stack-matrix reveal">
+          <div class="stack-col">
+            <h3>Frontend &amp; 3D</h3>
+            <div class="skill-list">
+              <button type="button" class="skill-chip" data-skill="Next.js">Next.js</button>
+              <button type="button" class="skill-chip" data-skill="Three.js">Three.js</button>
+              <button type="button" class="skill-chip" data-skill="TypeScript">TypeScript</button>
+              <button type="button" class="skill-chip" data-skill="Frontend">Frontend</button>
+              <button type="button" class="skill-chip" data-skill="UI/UX">UI/UX</button>
+            </div>
+          </div>
+
+          <div class="stack-col">
+            <h3>Petroleum &amp; AI</h3>
+            <div class="skill-list">
+              <button type="button" class="skill-chip" data-skill="AI">AI</button>
+              <button type="button" class="skill-chip" data-skill="ML / DL">ML / DL</button>
+              <button type="button" class="skill-chip" data-skill="Hydraulic Simulation">Hydraulic Simulation</button>
+              <button type="button" class="skill-chip" data-skill="API RP 65-2">API RP 65-2</button>
+              <button type="button" class="skill-chip" data-skill="Telemetry">Telemetry</button>
+            </div>
+          </div>
+
+          <div class="stack-col">
+            <h3>Backend &amp; Mobile</h3>
+            <div class="skill-list">
+              <button type="button" class="skill-chip" data-skill="Python">Python</button>
+              <button type="button" class="skill-chip" data-skill="Saleor">Saleor</button>
+              <button type="button" class="skill-chip" data-skill="InsForge">InsForge</button>
+              <button type="button" class="skill-chip" data-skill="Mobile">Mobile</button>
+              <button type="button" class="skill-chip" data-skill="Web App">Web App</button>
+            </div>
+          </div>
+
+          <div class="stack-col">
+            <h3>Cloud &amp; Open Source</h3>
+            <div class="skill-list">
+              <button type="button" class="skill-chip" data-skill="Vercel">Vercel</button>
+              <button type="button" class="skill-chip" data-skill="Cloudflare Workers">Cloudflare Workers</button>
+              <button type="button" class="skill-chip" data-skill="Open Source">Open Source</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =======================================================================
+       UNIFIED BOTTOM CONTACT BAR (FOOTER)
+       ======================================================================= -->
+  <footer id="contact" class="footer-bar" data-depth="03">
+    <div class="container footer-bar-inner">
+      <div class="footer-brand">
+        <svg class="footer-mark" viewBox="0 0 1410 1348" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M 1394,928 L 1157,827 L 967,861 L 895,1041 L 970,1224 L 1001,1205 L 943,1035 L 1118,1141 L 1223,1079 L 1070,965 L 1289,1028 L 1174,895 Z" fill="#131715" fill-rule="evenodd"/>
+          <path d="M 380,505 L 459,584 L 468,665 L 342,921 L 432,874 L 381,1024 L 423,1230 L 462,1253 L 426,1053 L 454,984 L 496,1201 L 531,1115 L 678,1346 L 634,1064 L 781,849 L 809,732 L 839,915 L 917,754 L 903,609 L 786,553 L 821,632 L 650,556 L 743,682 L 644,876 L 647,725 L 565,841 L 607,1028 L 536,925 L 516,974 L 498,836 L 520,773 L 435,824 L 508,676 L 487,574 L 424,515 Z" fill="#131715" fill-rule="evenodd"/>
+          <path d="M 1029,456 L 886,536 L 927,607 L 958,742 L 1079,792 L 989,564 L 1130,643 Z" fill="#131715" fill-rule="evenodd"/>
+          <path d="M 585,394 L 485,388 L 247,404 L 83,462 L 199,475 L 522,468 L 481,440 Z" fill="#131715" fill-rule="evenodd"/>
+          <path d="M 665,327 L 718,335 L 812,289 L 735,373 L 791,454 L 844,481 L 1006,432 L 943,358 L 1081,412 L 940,248 L 779,248 L 717,320 Z" fill="#131715" fill-rule="evenodd"/>
+          <path d="M 702,211 L 700,211 L 688,217 L 611,248 L 629,279 L 655,291 L 667,290 L 699,283 L 719,240 L 717,234 Z" fill="#131715" fill-rule="evenodd"/>
+          <path d="M 608,376 L 506,325 L 340,324 L 270,283 L 358,279 L 296,264 L 457,212 L 432,199 L 239,237 L 256,252 L 98,327 L 29,413 L 0,490 L 75,436 L 241,379 L 482,364 Z" fill="#131715" fill-rule="evenodd"/>
+          <path d="M 420,134 L 396,182 L 504,128 L 477,178 L 555,222 L 759,141 L 881,135 L 742,95 L 841,40 L 1110,186 L 1066,204 L 1238,464 L 1171,448 L 1290,750 L 1409,860 L 1409,806 L 1323,726 L 1235,506 L 1325,524 L 1126,225 L 1202,193 L 850,1 L 576,35 Z" fill="#131715" fill-rule="evenodd"/>
+          <path d="M 779,939 L 709,1075 L 735,1246 L 836,1065 L 863,966 L 801,1048 Z" fill="#1D5847" fill-rule="evenodd"/>
+          <path d="M 565,842 L 536,924 L 607,1027 Z" fill="#1D5847" fill-rule="evenodd"/>
+          <path d="M 1170,686 L 1190,777 L 1409,864 L 1402,854 L 1292,753 Z" fill="#1D5847" fill-rule="evenodd"/>
+          <path d="M 566,621 L 577,731 L 565,840 L 647,724 Z" fill="#1D5847" fill-rule="evenodd"/>
+          <path d="M 989,563 L 1114,725 L 1130,645 Z" fill="#1D5847" fill-rule="evenodd"/>
+          <path d="M 599,463 L 747,543 L 736,498 L 849,542 L 752,398 L 651,394 Z" fill="#1D5847" fill-rule="evenodd"/>
+          <path d="M 812,290 L 718,336 L 664,328 L 623,328 L 744,388 L 734,373 Z" fill="#1D5847" fill-rule="evenodd"/>
+          <path d="M 941,248 L 991,307 L 1077,302 Z" fill="#1D5847" fill-rule="evenodd"/>
+          <path d="M 497,249 L 461,215 L 455,213 L 297,264 L 359,279 L 404,281 L 403,284 L 369,303 L 468,282 Z" fill="#1D5847" fill-rule="evenodd"/>
+          <path d="M 712,161 L 834,215 L 908,204 L 804,141 L 759,142 Z" fill="#1D5847" fill-rule="evenodd"/>
+        </svg>
+        <div class="footer-copy">Uvvvo</div>
+      </div>
+
+      <div class="footer-contact-strip" aria-label="Direct Contact">
+        <a class="footer-contact-link" href="https://wa.me/9647813563139" target="_blank" rel="noopener noreferrer">
+          <span class="fc-label">WhatsApp</span>
+          <span class="fc-val">+9647813563139</span>
+        </a>
+        <a class="footer-contact-link" href="https://www.linkedin.com/in/uvvvo/" target="_blank" rel="noopener noreferrer">
+          <span class="fc-label">LinkedIn</span>
+          <span class="fc-val">@uvvvo</span>
+        </a>
+        <a class="footer-contact-link" href="https://www.instagram.com/uoosn/" target="_blank" rel="noopener noreferrer">
+          <span class="fc-label">Instagram</span>
+          <span class="fc-val">@uoosn</span>
+        </a>
+        <a class="footer-contact-link" href="https://github.com/Uvvvo" target="_blank" rel="noopener noreferrer">
+          <span class="fc-label">GitHub</span>
+          <span class="fc-val">Uvvvo</span>
+        </a>
+      </div>
+
+      <div class="footer-utils">
+        <button type="button" class="footer-util-btn" id="copyPortfolioBtnFooter">Copy Link</button>
+        <button type="button" class="footer-util-btn" id="backToTopBtn">Top</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Technical Dossier Drawer -->
+  <div id="dossierDrawer" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer-panel" tabindex="-1">
+      <div>
+        <div class="drawer-head">
+          <div>
+            <div class="drawer-meta">
+              <span id="drawerIndex" class="drawer-idx">PROJECT 01</span>
+              <span id="drawerStatusSignal" class="status-signal"></span>
+            </div>
+            <h3 id="drawerTitle" class="drawer-title"></h3>
+          </div>
+          <button type="button" id="drawerClose" class="drawer-close" aria-label="Close technical dossier">Close</button>
+        </div>
+
+        <div class="drawer-specs">
+          <div>
+            <span class="drawer-spec-label">Category</span>
+            <span id="drawerCategory" class="drawer-spec-val"></span>
+          </div>
+          <div>
+            <span class="drawer-spec-label">Status</span>
+            <span id="drawerStatus" class="drawer-spec-val"></span>
+          </div>
+          <div>
+            <span class="drawer-spec-label">Availability</span>
+            <span id="drawerAvailability" class="drawer-spec-val"></span>
+          </div>
+        </div>
+
+        <p id="drawerDesc" class="drawer-desc"></p>
+
+        <h4 class="drawer-sub">Technical Highlights</h4>
+        <ul id="drawerHighlights" class="drawer-highlights"></ul>
+
+        <h4 class="drawer-sub">Technologies</h4>
+        <div id="drawerTags" class="drawer-tags"></div>
+
+        <div id="drawerActions" class="drawer-actions"></div>
+      </div>
+
+      <div class="drawer-nav">
+        <button type="button" id="drawerPrev" class="drawer-step">Previous Project</button>
+        <span id="drawerPosition" style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-400);">01 / 06</span>
+        <button type="button" id="drawerNext" class="drawer-step">Next Project</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Anime.js for Precision Choreographed Motion (gracefully optional if offline) -->
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =======================================================================
+         VERIFIED PORTFOLIO DATA (Strictly from workspace folder)
+         ======================================================================= */
+      const PROJECTS = [
+        {
+          id: "petrocement",
+          index: "01",
+          title: "PetroCement Hub (CemePetro)",
+          category: "petroleum-ai",
+          categoryLabel: "Petroleum & AI",
+          status: "LIVE",
+          isLive: true,
+          availability: "Live demo & public repo",
+          desc: "An AI-assisted web platform for designing oil-well cementing jobs, simulating hydraulics, preventing gas migration, and inspecting the wellbore in interactive 3D.",
+          highlights: [
+            "Hydraulic simulation aligned with API RP 65-2 and API TR 10TR2 standards.",
+            "Modeling of gel transition and gas migration within cement slurries.",
+            "Interactive 3D wellbore visualization powered by Three.js."
+          ],
+          tags: ["Three.js", "AI", "Hydraulic Simulation", "API RP 65-2", "Vercel"],
+          repo: "https://github.com/Uvvvo/CemePetro",
+          demo: "https://petrocement-hub-five.vercel.app/"
+        },
+        {
+          id: "esp-sentinel",
+          index: "02",
+          title: "ESP Sentinel Pro",
+          category: "petroleum-ai",
+          categoryLabel: "Petroleum & AI",
+          status: "COMPLETED",
+          isLive: false,
+          availability: "Completed project",
+          desc: "An AI predictive maintenance platform for Electric Submersible Pumps (ESP) driven by machine learning and deep learning models trained on large-scale operational data.",
+          highlights: [
+            "Uses .pkl and .h5 models trained on approximately 15 million data points.",
+            "Live telemetry dashboard monitoring 19 operational sensors.",
+            "Automated bilingual diagnostic report generation."
+          ],
+          tags: ["Python", "AI", "ML / DL", "Telemetry", "19 Sensors"],
+          repo: "https://github.com/Uvvvo",
+          demo: ""
+        },
+        {
+          id: "picture-app-1",
+          index: "03",
+          title: "Picture",
+          category: "web-mobile",
+          categoryLabel: "Web & Mobile",
+          status: "LIVE",
+          isLive: true,
+          availability: "Live demo (closed source)",
+          desc: "Responsive interactive frontend deployed on Cloudflare Workers.",
+          highlights: [
+            "Responsive interface across desktop and mobile viewports.",
+            "Deployed on Cloudflare Workers."
+          ],
+          tags: ["Frontend", "Cloudflare Workers"],
+          repo: "",
+          demo: "https://picture.ah343238.workers.dev/#/"
+        },
+        {
+          id: "picture-app-2",
+          index: "04",
+          title: "Picture 2",
+          category: "web-mobile",
+          categoryLabel: "Web & Mobile",
+          status: "LIVE",
+          isLive: true,
+          availability: "Live demo (closed source)",
+          desc: "Web application built with Next.js and deployed on Vercel.",
+          highlights: [
+            "Built with Next.js.",
+            "Deployed on Vercel."
+          ],
+          tags: ["Next.js", "Vercel", "Frontend"],
+          repo: "",
+          demo: "https://picture2-six.vercel.app/"
+        },
+        {
+          id: "tawfeer",
+          index: "05",
+          title: "Tawfeer Open",
+          category: "web-mobile",
+          categoryLabel: "Web & Mobile",
+          status: "OPEN SOURCE",
+          isLive: false,
+          availability: "Open source on GitHub",
+          desc: "Open-source web and mobile application published on GitHub.",
+          highlights: [
+            "Public open-source repository on GitHub.",
+            "Web and mobile interface with project documentation."
+          ],
+          tags: ["Open Source", "Mobile", "Web App", "UI/UX"],
+          repo: "https://github.com/Uvvvo/tawfeer-open",
+          demo: ""
+        },
+        {
+          id: "ecommerce-saleor",
+          index: "06",
+          title: "Bilingual E-Commerce Store",
+          category: "web-mobile",
+          categoryLabel: "Web & Mobile",
+          status: "COMPLETED",
+          isLive: false,
+          availability: "Completed project",
+          desc: "Arabic and English storefront with a separate admin dashboard built with Next.js, Saleor, and InsForge.",
+          highlights: [
+            "Arabic and English support with separated storefront and admin dashboard.",
+            "Headless commerce integration with Saleor and InsForge."
+          ],
+          tags: ["Next.js", "Saleor", "InsForge", "TypeScript"],
+          repo: "https://github.com/Uvvvo",
+          demo: ""
+        }
+      ];
+
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      /* =======================================================================
+         RENDER SOFTWARE LEDGER (Projects 03–06)
+         ======================================================================= */
+      const ledgerEl = document.getElementById("softwareLedger");
+      const softwareProjects = PROJECTS.slice(2);
+
+      ledgerEl.innerHTML = softwareProjects.map((p) => {
+        const statusMarkup = p.isLive
+          ? `<span class="status-signal is-live"><span class="live-dot" aria-hidden="true"></span>${escapeHtml(p.status)}</span>`
+          : `<span class="status-signal">${escapeHtml(p.status)}</span>`;
+
+        const quickLink = p.demo
+          ? `<a class="ext-link" href="${p.demo}" target="_blank" rel="noopener noreferrer" data-stop-card="true">Live Demo</a>`
+          : p.repo
+          ? `<a class="ext-link" href="${p.repo}" target="_blank" rel="noopener noreferrer" data-stop-card="true">GitHub</a>`
+          : "";
+
+        return `
+          <div class="ledger-row project-item" data-id="${p.id}" tabindex="0" role="button" aria-label="Open details for ${escapeHtml(p.title)}">
+            <span class="ledger-num">${p.index}</span>
+            <div>
+              <div class="ledger-main-title">${escapeHtml(p.title)}</div>
+              <div class="ledger-main-desc">${escapeHtml(p.desc)}</div>
+            </div>
+            <div class="ledger-stack">${p.tags.map(escapeHtml).join(" &middot; ")}</div>
+            <div class="ledger-status-col">${statusMarkup}</div>
+            <div class="ledger-actions">
+              <button type="button" class="action-text" data-open="${p.id}">Details</button>
+              ${quickLink}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      /* =======================================================================
+         SLIDE-OVER TECHNICAL DOSSIER DRAWER
+         ======================================================================= */
+      const drawer = document.getElementById("dossierDrawer");
+      const drawerPanel = drawer.querySelector(".drawer-panel");
+      const drawerClose = document.getElementById("drawerClose");
+      const drawerIndex = document.getElementById("drawerIndex");
+      const drawerStatusSignal = document.getElementById("drawerStatusSignal");
+      const drawerTitle = document.getElementById("drawerTitle");
+      const drawerCategory = document.getElementById("drawerCategory");
+      const drawerStatus = document.getElementById("drawerStatus");
+      const drawerAvailability = document.getElementById("drawerAvailability");
+      const drawerDesc = document.getElementById("drawerDesc");
+      const drawerHighlights = document.getElementById("drawerHighlights");
+      const drawerTags = document.getElementById("drawerTags");
+      const drawerActions = document.getElementById("drawerActions");
+      const drawerPrev = document.getElementById("drawerPrev");
+      const drawerNext = document.getElementById("drawerNext");
+      const drawerPosition = document.getElementById("drawerPosition");
+
+      let activeProjectId = null;
+      let lastTrigger = null;
+
+      function openDrawer(id, triggerEl) {
+        const idx = PROJECTS.findIndex((p) => p.id === id);
+        if (idx === -1) return;
+        const p = PROJECTS[idx];
+
+        if (!activeProjectId) {
+          lastTrigger = triggerEl || document.activeElement;
+        }
+        activeProjectId = p.id;
+
+        drawerIndex.textContent = `PROJECT ${p.index}`;
+        drawerStatusSignal.className = `status-signal${p.isLive ? " is-live" : ""}`;
+        drawerStatusSignal.innerHTML = p.isLive
+          ? `<span class="live-dot" aria-hidden="true"></span>${escapeHtml(p.status)}`
+          : escapeHtml(p.status);
+        drawerTitle.textContent = p.title;
+        drawerCategory.textContent = p.categoryLabel;
+        drawerStatus.textContent = p.status;
+        drawerAvailability.textContent = p.availability;
+        drawerDesc.textContent = p.desc;
+
+        drawerHighlights.innerHTML = p.highlights
+          .map((item, i) => `<li><span class="num">${String(i + 1).padStart(2, "0")}</span><span>${escapeHtml(item)}</span></li>`)
+          .join("");
+
+        drawerTags.innerHTML = p.tags
+          .map((t) => `<span class="drawer-tag">${escapeHtml(t)}</span>`)
+          .join("");
+
+        let actionsHtml = "";
+        if (p.demo) {
+          actionsHtml += `<a class="btn btn-primary" href="${p.demo}" target="_blank" rel="noopener noreferrer">Open Live Demo</a>`;
+        }
+        if (p.repo) {
+          actionsHtml += `<a class="btn ${p.demo ? "" : "btn-primary"}" href="${p.repo}" target="_blank" rel="noopener noreferrer">View GitHub Repository</a>`;
+        }
+        drawerActions.innerHTML = actionsHtml;
+        drawerPosition.textContent = `${p.index} / 0${PROJECTS.length}`;
+
+        drawer.classList.add("open");
+        drawer.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        drawerPanel.focus();
+      }
+
+      function stepDrawer(delta) {
+        if (!activeProjectId) return;
+        const current = PROJECTS.findIndex((p) => p.id === activeProjectId);
+        const next = (current + delta + PROJECTS.length) % PROJECTS.length;
+        openDrawer(PROJECTS[next].id, lastTrigger);
+      }
+
+      function closeDrawer() {
+        if (!activeProjectId) return;
+        drawer.classList.remove("open");
+        drawer.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        activeProjectId = null;
+        if (lastTrigger && typeof lastTrigger.focus === "function") {
+          lastTrigger.focus();
+        }
+      }
+
+      document.querySelectorAll(".project-item").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          if (e.target.closest("[data-stop-card='true']")) return;
+          openDrawer(el.dataset.id, el);
+        });
+        el.addEventListener("keydown", (e) => {
+          if ((e.key === "Enter" || e.key === " ") && !e.target.closest("a, button")) {
+            e.preventDefault();
+            openDrawer(el.dataset.id, el);
+          }
+        });
+      });
+
+      document.querySelectorAll("[data-open]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openDrawer(btn.dataset.open, btn);
+        });
+      });
+
+      drawerClose.addEventListener("click", closeDrawer);
+      drawerPrev.addEventListener("click", () => stepDrawer(-1));
+      drawerNext.addEventListener("click", () => stepDrawer(1));
+      drawer.addEventListener("click", (e) => {
+        if (e.target === drawer) closeDrawer();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeDrawer();
+          closeMobileMenu();
+        }
+        if (activeProjectId) {
+          if (e.key === "ArrowLeft") stepDrawer(-1);
+          if (e.key === "ArrowRight") stepDrawer(1);
+        }
+      });
+
+      /* =======================================================================
+         TECHNOLOGY SPOTLIGHT (Non-Tab Interactive Jump from Stack -> Archive)
+         ======================================================================= */
+      const spotlightBar = document.getElementById("spotlightBar");
+      const spotlightSkill = document.getElementById("spotlightSkill");
+      const clearSpotlightBtn = document.getElementById("clearSpotlightBtn");
+
+      function applySpotlight(skill) {
+        const needle = skill.toLowerCase();
+        document.querySelectorAll(".project-item").forEach((node) => {
+          const proj = PROJECTS.find((p) => p.id === node.dataset.id);
+          if (!proj) return;
+          const haystack = [proj.title, proj.desc, ...proj.tags, ...proj.highlights].join(" ").toLowerCase();
+          const matched = haystack.includes(needle);
+          node.classList.toggle("is-spotlight", matched);
+          node.classList.toggle("is-dimmed", !matched);
+        });
+        spotlightSkill.textContent = skill;
+        spotlightBar.classList.add("active");
+        document.getElementById("projects").scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+      }
+
+      function clearSpotlight() {
+        document.querySelectorAll(".project-item").forEach((node) => {
+          node.classList.remove("is-spotlight", "is-dimmed");
+        });
+        spotlightBar.classList.remove("active");
+      }
+
+      document.querySelectorAll(".skill-chip").forEach((chip) => {
+        chip.addEventListener("click", () => applySpotlight(chip.dataset.skill));
+      });
+      clearSpotlightBtn.addEventListener("click", clearSpotlight);
+
+      /* =======================================================================
+         TOAST & CLIPBOARD COPY
+         ======================================================================= */
+      const toastEl = document.getElementById("toast");
+      let toastTimer;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2500);
+      }
+
+      async function copyPortfolioLink() {
+        const url = window.location.href;
+        try {
+          await navigator.clipboard.writeText(url);
+          showToast("Portfolio link copied");
+        } catch {
+          const input = document.createElement("input");
+          input.value = url;
+          document.body.appendChild(input);
+          input.select();
+          document.execCommand("copy");
+          document.body.removeChild(input);
+          showToast("Portfolio link copied");
+        }
+      }
+
+      const copyFooterBtn = document.getElementById("copyPortfolioBtnFooter");
+      if (copyFooterBtn) copyFooterBtn.addEventListener("click", copyPortfolioLink);
+      document.getElementById("backToTopBtn").addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+      });
+
+      /* =======================================================================
+         MOBILE FROSTED MENU
+         ======================================================================= */
+      const menuToggle = document.getElementById("menuToggle");
+      const mobileOverlay = document.getElementById("mobileOverlay");
+
+      function closeMobileMenu() {
+        mobileOverlay.classList.remove("open");
+        mobileOverlay.setAttribute("aria-hidden", "true");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "Menu";
+        if (!activeProjectId) document.body.style.overflow = "";
+      }
+
+      menuToggle.addEventListener("click", () => {
+        const opening = !mobileOverlay.classList.contains("open");
+        mobileOverlay.classList.toggle("open", opening);
+        mobileOverlay.setAttribute("aria-hidden", String(!opening));
+        menuToggle.setAttribute("aria-expanded", String(opening));
+        menuToggle.textContent = opening ? "Close" : "Menu";
+        document.body.style.overflow = opening ? "hidden" : "";
+      });
+
+      mobileOverlay.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", closeMobileMenu);
+      });
+
+      /* =======================================================================
+         SCROLL OBSERVERS (Reveal, Active Nav, Depth Rail — rAF Throttled)
+         ======================================================================= */
+      const revealNodes = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window && !prefersReducedMotion) {
+        const revealIO = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+              revealIO.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+        revealNodes.forEach((n) => revealIO.observe(n));
+      } else {
+        revealNodes.forEach((n) => n.classList.add("in-view"));
+      }
+
+      const navIsland = document.getElementById("navIsland");
+      const navLinks = document.querySelectorAll(".nav-links a");
+      const sections = document.querySelectorAll("[data-depth]");
+      const depthFill = document.getElementById("depthFill");
+
+      let scrollTicking = false;
+      function updateScrollTelemetry() {
+        scrollTicking = false;
+        const y = window.scrollY;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const ratio = Math.min(1, Math.max(0, y / maxScroll));
+
+        navIsland.classList.toggle("scrolled", y > 40);
+
+        if (depthFill) {
+          depthFill.style.transform = `scaleY(${ratio.toFixed(4)})`;
+        }
+
+        let currentSectionId = "";
+        const probeY = y + window.innerHeight * 0.36;
+        sections.forEach((sec) => {
+          if (probeY >= sec.offsetTop) {
+            currentSectionId = sec.id || "";
+          }
+        });
+        navLinks.forEach((a) => {
+          a.classList.toggle("active", a.dataset.section === currentSectionId);
+        });
+      }
+
+      window.addEventListener("scroll", () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(updateScrollTelemetry);
+        }
+      }, { passive: true });
+      updateScrollTelemetry();
+
+      /* =======================================================================
+         DESIGN SPELL 1: MAGNETIC CTA PHYSICS & 3D RAVEN INSTRUMENT TILT
+         ======================================================================= */
+      if (window.matchMedia("(pointer: fine)").matches) {
+        document.querySelectorAll(".magnetic").forEach((btn) => {
+          btn.addEventListener("mousemove", (e) => {
+            const rect = btn.getBoundingClientRect();
+            const dx = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+            const dy = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+            btn.style.transform = `translate3d(${(dx * 5).toFixed(2)}px, ${(dy * 4).toFixed(2)}px, 0)`;
+          });
+          btn.addEventListener("mouseleave", () => {
+            btn.style.transform = "translate3d(0, 0, 0)";
+          });
+        });
+
+        const instrument = document.getElementById("ravenInstrument");
+        const sheen = document.getElementById("ravenSheen");
+        const coordReadout = document.getElementById("liveCursorReadout");
+
+        if (instrument) {
+          instrument.addEventListener("mousemove", (e) => {
+            const r = instrument.getBoundingClientRect();
+            const nx = (e.clientX - r.left) / r.width;
+            const ny = (e.clientY - r.top) / r.height;
+            const rx = (0.5 - ny) * 7;
+            const ry = (nx - 0.5) * 8;
+            instrument.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+            if (sheen) {
+              sheen.style.transform = `translate3d(${((nx - 0.5) * 45).toFixed(1)}%, ${((ny - 0.5) * 45).toFixed(1)}%, 0)`;
+            }
+            if (coordReadout) {
+              coordReadout.textContent = `X ${String(Math.round(nx * 100)).padStart(3, "0")} · Y ${String(Math.round(ny * 100)).padStart(3, "0")}`;
+            }
+          });
+          instrument.addEventListener("mouseleave", () => {
+            instrument.style.transform = "rotateX(0deg) rotateY(0deg)";
+          });
+        }
+
+        /* Interactive Wellbore Depth Probe inside PetroCement Plate */
+        const wellboreBox = document.getElementById("wellboreBox");
+        const wellboreProbe = document.getElementById("wellboreProbe");
+        if (wellboreBox && wellboreProbe) {
+          wellboreBox.addEventListener("mousemove", (e) => {
+            const r = wellboreBox.getBoundingClientRect();
+            const ratio = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+            const offsetY = (ratio - 0.5) * 92;
+            wellboreProbe.style.transform = `translateY(${offsetY.toFixed(1)}px)`;
+          });
+          wellboreBox.addEventListener("mouseleave", () => {
+            wellboreProbe.style.transform = "translateY(0px)";
+          });
+        }
+      }
+
+      /* =======================================================================
+         DESIGN SPELL 2: SUBSURFACE RESERVOIR CONTOUR + COORDINATE HERO CANVAS
+         ======================================================================= */
+      function initContourCanvas() {
+        const canvas = document.getElementById("contourCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+        let mouseX = -999, mouseY = -999;
+        let phase = 0;
+        let visible = true;
+
+        function drawContourOnce() {
+          if (w < 10 || h < 10) return;
+          ctx.clearRect(0, 0, w, h);
+
+          /* 1. Whisper-fine architectural coordinate ticks (software geometry) */
+          const step = 96;
+          ctx.strokeStyle = "rgba(19, 23, 21, 0.055)";
+          ctx.lineWidth = 1;
+          for (let gx = step; gx < w; gx += step) {
+            for (let gy = step; gy < h; gy += step) {
+              ctx.beginPath();
+              ctx.moveTo(gx - 3, gy);
+              ctx.lineTo(gx + 3, gy);
+              ctx.moveTo(gx, gy - 3);
+              ctx.lineTo(gx, gy + 3);
+              ctx.stroke();
+            }
+          }
+
+          /* 2. Subsurface geological pressure isobars (organic contour strata) */
+          const bands = 9;
+          for (let i = 0; i < bands; i++) {
+            const baseY = (h / (bands + 1)) * (i + 1);
+            ctx.beginPath();
+            for (let x = -20; x <= w + 20; x += 28) {
+              const wave1 = Math.sin(x * 0.0028 + phase * 0.5 + i * 0.72) * 26;
+              const wave2 = Math.cos(x * 0.0052 - phase * 0.32 + i * 1.1) * 12;
+              let y = baseY + wave1 + wave2;
+
+              /* Gentle cursor pressure displacement */
+              const dx = x - mouseX;
+              const dy = y - mouseY;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 170) {
+                const force = (1 - dist / 170);
+                y += (dy > 0 ? 1 : -1) * force * force * 24;
+              }
+
+              if (x === -20) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+
+            ctx.strokeStyle = i === 3 || i === 6
+              ? "rgba(29, 88, 71, 0.13)"
+              : i === 4
+              ? "rgba(153, 101, 55, 0.11)"
+              : "rgba(19, 23, 21, 0.055)";
+            ctx.lineWidth = i === 3 ? 1.25 : 0.9;
+            ctx.stroke();
+          }
+        }
+
+        function resize() {
+          const rect = canvas.parentElement.getBoundingClientRect();
+          if (rect.width < 10 || rect.height < 10) return;
+          w = rect.width;
+          h = rect.height;
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          drawContourOnce();
+        }
+
+        resize();
+        window.addEventListener("resize", resize, { passive: true });
+        if ("ResizeObserver" in window) {
+          new ResizeObserver(resize).observe(canvas.parentElement);
+        }
+
+        canvas.parentElement.addEventListener("mousemove", (e) => {
+          const rect = canvas.getBoundingClientRect();
+          mouseX = e.clientX - rect.left;
+          mouseY = e.clientY - rect.top;
+        }, { passive: true });
+
+        canvas.parentElement.addEventListener("mouseleave", () => {
+          mouseX = -999;
+          mouseY = -999;
+        });
+
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver((entries) => {
+            visible = entries[0].isIntersecting;
+            if (visible) drawContourOnce();
+          }, { threshold: 0.01 }).observe(canvas);
+        }
+
+        function drawFrame() {
+          if (visible) {
+            drawContourOnce();
+            phase += 0.009;
+          }
+          requestAnimationFrame(drawFrame);
+        }
+
+        drawFrame();
+      }
+
+      /* =======================================================================
+         DESIGN SPELL 3: LIVE 19-SENSOR ESP TELEMETRY CANVAS (Project 02)
+         ======================================================================= */
+      function initEspCanvas() {
+        const canvas = document.getElementById("espCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+        let t = 0.6;
+        let visible = true;
+
+        const traces = [
+          { amp: 16, freq: 0.022, offset: 0.34, color: "rgba(29, 88, 71, 0.85)", width: 1.6 },
+          { amp: 12, freq: 0.032, offset: 0.52, color: "rgba(153, 101, 55, 0.78)", width: 1.35 },
+          { amp: 9,  freq: 0.017, offset: 0.68, color: "rgba(43, 72, 88, 0.65)", width: 1.2 }
+        ];
+
+        function drawTelemetryFrame() {
+          if (w < 10 || h < 10) return;
+          ctx.clearRect(0, 0, w, h);
+
+          /* Subtle horizontal reference datum lines */
+          ctx.strokeStyle = "rgba(19, 23, 21, 0.07)";
+          ctx.lineWidth = 1;
+          [0.25, 0.5, 0.75].forEach((pos) => {
+            const gy = Math.round(h * pos) + 0.5;
+            ctx.beginPath();
+            ctx.moveTo(16, gy);
+            ctx.lineTo(w - 16, gy);
+            ctx.stroke();
+          });
+
+          /* 19 distinct sensor channel amplitude bars along baseline */
+          const channelCount = 19;
+          const padX = 22;
+          const usableW = Math.max(40, w - padX * 2);
+          for (let c = 0; c < channelCount; c++) {
+            const cx = padX + (usableW / (channelCount - 1)) * c;
+            const barH = 10 + Math.abs(Math.sin(t * 0.95 + c * 0.62)) * 18;
+            ctx.fillStyle = c % 4 === 0 ? "rgba(29, 88, 71, 0.42)" : "rgba(153, 101, 55, 0.25)";
+            ctx.fillRect(cx - 1.5, h - 12 - barH, 3, barH);
+          }
+
+          /* 3 primary operational telemetry waveforms */
+          traces.forEach((tr, idx) => {
+            ctx.beginPath();
+            const midY = h * tr.offset;
+            for (let x = 16; x <= w - 16; x += 3) {
+              const norm = (x - 16) / Math.max(1, w - 32);
+              const env = Math.sin(norm * Math.PI);
+              const y = midY
+                + Math.sin(x * tr.freq + t * (1.2 + idx * 0.35)) * tr.amp * env
+                + Math.cos(x * tr.freq * 2.1 - t * 0.85) * (tr.amp * 0.3) * env;
+              if (x === 16) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.strokeStyle = tr.color;
+            ctx.lineWidth = tr.width;
+            ctx.stroke();
+          });
+        }
+
+        function resize() {
+          const rect = canvas.parentElement.getBoundingClientRect();
+          if (rect.width < 10 || rect.height < 10) return;
+          w = rect.width;
+          h = rect.height;
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          drawTelemetryFrame();
+        }
+
+        resize();
+        window.addEventListener("resize", resize, { passive: true });
+        if ("ResizeObserver" in window) {
+          new ResizeObserver(resize).observe(canvas.parentElement);
+        }
+
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver((entries) => {
+            visible = entries[0].isIntersecting;
+            if (visible) drawTelemetryFrame();
+          }, { threshold: 0.01 }).observe(canvas);
+        }
+
+        function tick() {
+          if (visible) {
+            drawTelemetryFrame();
+            t += 0.026;
+          }
+          requestAnimationFrame(tick);
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      /* =======================================================================
+         DESIGN SPELL 4: RAVEN PREDATOR FURY & FEATHER SHATTER ENGINE
+         4-Act Kinetic Choreography:
+           1. Angry Brow Slam + Blazing Eye Glare + Beak Snaps Open + Seismic Shake
+           2. Explosive Radial Shatter of all 18 SVG Facets + 38 Geometric Feathers
+           3. Brief Cinematic Suspended Vortex Drift
+           4. Magnetic Vortex Reassembly + Elastic Lock-In + Emerald Impact Ring
+         ======================================================================= */
+        function initRavenFuryEngine() {
+        const instrument = document.getElementById("ravenInstrument");
+        const svg = document.getElementById("heroRavenSvg");
+        const fxCanvas = document.getElementById("ravenFxCanvas");
+        const statusHint = document.getElementById("ravenStatusHint");
+        const stateBadge = document.getElementById("ravenStateBadge");
+        if (!instrument || !svg || !fxCanvas) return;
+
+        const ctx = fxCanvas.getContext("2d");
+        const paths = Array.from(svg.querySelectorAll("path"));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        let cw = 0, ch = 0;
+
+        /* Precompute anatomical blast vectors for all 18 geometric facets */
+        const CX = 705, CY = 610;
+        const facetMeta = paths.map((el, idx) => {
+          let bbox = { x: CX - 60, y: CY - 60, width: 120, height: 120 };
+          try {
+            const b = el.getBBox();
+            if (b && (b.width > 0 || b.height > 0)) bbox = b;
+          } catch {}
+          const mx = bbox.x + bbox.width / 2;
+          const my = bbox.y + bbox.height / 2;
+          const dx = mx - CX;
+          const dy = my - CY;
+          const angle = Math.atan2(dy, dx);
+          const dist = Math.hypot(dx, dy);
+          const part = el.dataset.part || "";
+          const isAccent = el.classList.contains("facet-accent");
+          const speed = (isAccent ? 410 : 275) + (dist * 0.45) + ((idx % 4) * 46);
+          const spinSign = idx % 2 === 0 ? 1 : -1;
+          const spin = spinSign * (isAccent ? 105 + (idx * 7) % 90 : 42 + (idx * 11) % 58);
+          return {
+            el,
+            part,
+            isAccent,
+            mx,
+            my,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - (isAccent ? 48 : 20),
+            spin,
+            lockDelay: Math.min(0.28, (dist / 920) * 0.28)
+          };
+        });
+
+        let state = "idle"; // idle | furious | shattered | reassembling
+        let hoverTense = false;
+        let seqStart = 0;
+        let idleTime = 0;
+        let shards = [];
+        let rings = [];
+        let eyeFlare = 0;
+
+        function resizeFx() {
+          const r = instrument.getBoundingClientRect();
+          if (r.width < 10 || r.height < 10) return;
+          cw = r.width;
+          ch = r.height;
+          fxCanvas.width = Math.round(cw * dpr);
+          fxCanvas.height = Math.round(ch * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        resizeFx();
+        window.addEventListener("resize", resizeFx, { passive: true });
+        if ("ResizeObserver" in window) {
+          new ResizeObserver(resizeFx).observe(instrument);
+        }
+
+        function getSvgPointInCanvas(svgX, svgY) {
+          const instR = instrument.getBoundingClientRect();
+          const svgR = svg.getBoundingClientRect();
+          return {
+            x: (svgR.left - instR.left) + (svgX / 1410) * svgR.width,
+            y: (svgR.top - instR.top) + (svgY / 1348) * svgR.height
+          };
+        }
+
+        function spawnFeatherBurst() {
+          const origin = getSvgPointInCanvas(705, 580);
+          shards = [];
+          const palette = ["#171C1A", "#171C1A", "#1D5847", "#1D5847", "#996537", "#2B4858"];
+          for (let i = 0; i < 42; i++) {
+            const ang = (Math.PI * 2 * i) / 42 + (Math.random() - 0.5) * 0.35;
+            const speed = 135 + Math.random() * 230;
+            const len = 10 + Math.random() * 19;
+            const wid = 3.2 + Math.random() * 5.2;
+            const ox = origin.x + (Math.random() - 0.5) * 64;
+            const oy = origin.y + (Math.random() - 0.5) * 64;
+            shards.push({
+              x: ox,
+              y: oy,
+              homeX: ox,
+              homeY: oy,
+              vx: Math.cos(ang) * speed,
+              vy: Math.sin(ang) * speed - 24,
+              rot: ang,
+              vrot: (Math.random() - 0.5) * 9.5,
+              tumble: Math.random() * Math.PI * 2,
+              vtumble: 4 + Math.random() * 6,
+              len,
+              wid,
+              color: palette[i % palette.length],
+              alpha: 0.96
+            });
+          }
+
+          /* Dual sonic shatter rings */
+          rings.push(
+            { x: origin.x, y: origin.y, r: 10, maxR: Math.max(cw, ch) * 0.72, color: "29, 88, 71", alpha: 0.75, lw: 2.2, speed: 620 },
+            { x: origin.x, y: origin.y, r: 4,  maxR: Math.max(cw, ch) * 0.54, color: "198, 58, 39", alpha: 0.65, lw: 1.4, speed: 480 }
+          );
+        }
+
+        function spawnEyePulse() {
+          const eyePt = getSvgPointInCanvas(668, 250);
+          rings.push({
+            x: eyePt.x,
+            y: eyePt.y,
+            r: 4,
+            maxR: 96,
+            color: "212, 54, 34",
+            alpha: 0.85,
+            lw: 1.8,
+            speed: 250
+          });
+        }
+
+        function spawnLockRing() {
+          const corePt = getSvgPointInCanvas(705, 580);
+          rings.push({
+            x: corePt.x,
+            y: corePt.y,
+            r: 18,
+            maxR: Math.max(cw, ch) * 0.56,
+            color: "29, 88, 71",
+            alpha: 0.68,
+            lw: 2.0,
+            speed: 520
+          });
+        }
+
+        function easeOutExpo(x) { return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x); }
+        function easeOutBack(x) {
+          const c1 = 1.70158, c3 = c1 + 1;
+          return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+        }
+
+        function drawFeatherShard(s) {
+          const scaleY = 0.35 + Math.abs(Math.cos(s.tumble)) * 0.65;
+          ctx.save();
+          ctx.translate(s.x, s.y);
+          ctx.rotate(s.rot);
+          ctx.scale(1, scaleY);
+          ctx.globalAlpha = Math.max(0, Math.min(1, s.alpha));
+          ctx.fillStyle = s.color;
+          /* Razor-sharp polygonal raven feather silhouette */
+          ctx.beginPath();
+          ctx.moveTo(s.len, 0);
+          ctx.lineTo(s.len * 0.12, -s.wid);
+          ctx.lineTo(-s.len * 0.72, -s.wid * 0.28);
+          ctx.lineTo(-s.len, 0);
+          ctx.lineTo(-s.len * 0.45, s.wid * 0.55);
+          ctx.lineTo(s.len * 0.28, s.wid * 0.72);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function drawEyeGlare(intensity) {
+          if (intensity <= 0.02) return;
+          const pt = getSvgPointInCanvas(668, 250);
+          ctx.save();
+          ctx.translate(pt.x, pt.y);
+
+          /* Radial molten glow */
+          const grad = ctx.createRadialGradient(0, 0, 1, 0, 0, 38 * intensity);
+          grad.addColorStop(0, `rgba(255, 118, 72, ${0.85 * intensity})`);
+          grad.addColorStop(0.35, `rgba(208, 48, 30, ${0.45 * intensity})`);
+          grad.addColorStop(1, "rgba(208, 48, 30, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(0, 0, 38 * intensity, 0, Math.PI * 2);
+          ctx.fill();
+
+          /* Razor-sharp predator cross-glint */
+          ctx.strokeStyle = `rgba(255, 244, 232, ${0.9 * intensity})`;
+          ctx.lineWidth = 1.6;
+          const streakW = 34 * intensity;
+          const streakH = 12 * intensity;
+          ctx.beginPath();
+          ctx.moveTo(-streakW, 3 * intensity);
+          ctx.lineTo(streakW, -3 * intensity);
+          ctx.moveTo(0, -streakH);
+          ctx.lineTo(0, streakH);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        let burstFired = false;
+        let lockRingFired = false;
+        let eyePulseFired = false;
+
+        function triggerRavenFury() {
+          if (state !== "idle") return;
+          state = "furious";
+          seqStart = performance.now();
+          burstFired = false;
+          lockRingFired = false;
+          eyePulseFired = false;
+          instrument.classList.remove("is-tense", "is-shattered");
+          instrument.classList.add("is-enraged");
+          if (statusHint) statusHint.textContent = "PREDATOR FURY";
+          if (stateBadge) stateBadge.textContent = "ALERT";
+          spawnEyePulse();
+        }
+
+        instrument.addEventListener("click", triggerRavenFury);
+        instrument.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            triggerRavenFury();
+          }
+        });
+
+        instrument.addEventListener("mouseenter", () => {
+          hoverTense = true;
+          if (state === "idle") {
+            instrument.classList.add("is-tense");
+          }
+        });
+
+        instrument.addEventListener("mouseleave", () => {
+          hoverTense = false;
+          instrument.classList.remove("is-tense");
+        });
+
+        let lastTs = performance.now();
+
+        function animate(now) {
+          const dt = Math.min(0.05, (now - lastTs) / 1000);
+          lastTs = now;
+          idleTime += dt;
+
+          ctx.clearRect(0, 0, cw, ch);
+
+          if (state === "idle") {
+            /* Subtle alive predator breathing + hover anticipation tension */
+            const breath = Math.sin(idleTime * 2.1);
+            eyeFlare += ((hoverTense ? 0.55 : 0) - eyeFlare) * 0.12;
+
+            facetMeta.forEach((f) => {
+              let tx = 0, ty = 0, rot = 0, sx = 1, sy = 1;
+              if (f.part === "brow") {
+                ty = hoverTense ? 12 : breath * 2.2;
+                rot = hoverTense ? -7 : 0;
+              } else if (f.part === "eye") {
+                sy = hoverTense ? 0.84 : 1;
+                rot = hoverTense ? -5 : 0;
+              } else if (f.part === "lower-beak") {
+                ty = hoverTense ? 8 : 0;
+                rot = hoverTense ? -4.5 : 0;
+              } else if (f.part === "upper-beak") {
+                rot = hoverTense ? 2.2 : 0;
+              } else if (f.part === "chest" || f.part === "wing-lower") {
+                ty = breath * 4.5;
+              }
+              f.el.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+              f.el.style.opacity = "1";
+            });
+            svg.style.transform = `translate3d(0, ${(breath * 1.5).toFixed(2)}px, 0)`;
+          } else {
+            const elapsed = now - seqStart;
+
+            /* ACT I: 0 -> 720ms — Furious Brow Slam, Glowing Eye, Beak Snaps Open, Seismic Tremor */
+            if (elapsed < 720) {
+              const p = elapsed / 720;
+              const snap = easeOutExpo(Math.min(1, p * 2.1));
+              const shakeAmp = p > 0.14 ? (1 - Math.abs(p - 0.62)) * 8.5 : 0;
+              const sx = (Math.random() - 0.5) * shakeAmp;
+              const sy = (Math.random() - 0.5) * shakeAmp;
+              svg.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) scale(${(1 + snap * 0.055).toFixed(3)})`;
+              eyeFlare = 0.65 + snap * 0.72;
+
+              if (elapsed > 320 && !eyePulseFired) {
+                eyePulseFired = true;
+                spawnEyePulse();
+              }
+
+              facetMeta.forEach((f) => {
+                let tx = 0, ty = 0, rot = 0, scx = 1, scy = 1;
+                if (f.part === "brow") {
+                  tx = -18 * snap;
+                  ty = 36 * snap;
+                  rot = -15 * snap;
+                } else if (f.part === "eye") {
+                  scy = 1 - 0.28 * snap;
+                  scx = 1 + 0.14 * snap;
+                  rot = -10 * snap;
+                } else if (f.part === "lower-beak") {
+                  tx = -16 * snap;
+                  ty = 54 * snap;
+                  rot = -21 * snap;
+                } else if (f.part === "upper-beak" || f.part === "beak-crest") {
+                  ty = -20 * snap;
+                  rot = 9 * snap;
+                } else if (f.part === "crown") {
+                  ty = 12 * snap;
+                  rot = -3.8 * snap;
+                } else if (f.isAccent) {
+                  tx = f.vx * 0.05 * snap;
+                  ty = f.vy * 0.05 * snap;
+                }
+                f.el.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${scx.toFixed(3)}, ${scy.toFixed(3)})`;
+                f.el.style.opacity = "1";
+              });
+            }
+            /* ACT II & III: 720ms -> 1700ms — Explosive Feather Shatter + Weightless Vortex Hang */
+            else if (elapsed < 1700) {
+              if (!burstFired) {
+                burstFired = true;
+                state = "shattered";
+                instrument.classList.remove("is-enraged");
+                instrument.classList.add("is-shattered");
+                if (statusHint) statusHint.textContent = "FEATHER SHATTER";
+                if (stateBadge) stateBadge.textContent = "BURST";
+                spawnFeatherBurst();
+              }
+
+              const local = (elapsed - 720) / 980;
+              const blast = easeOutExpo(Math.min(1, local * 1.45));
+              const drift = Math.sin(local * Math.PI * 1.6) * 16;
+              eyeFlare = Math.max(0, (1 - local * 2.4) * 1.1);
+              svg.style.transform = "translate3d(0, 0, 0) scale(1)";
+
+              facetMeta.forEach((f, idx) => {
+                const tx = f.vx * blast + Math.cos(local * 4 + idx) * drift * 0.45;
+                const ty = f.vy * blast + Math.sin(local * 3.5 + idx) * drift * 0.45;
+                const rot = f.spin * blast;
+                const sc = 1 - (f.isAccent ? 0.16 : 0.1) * blast;
+                const op = 1 - (f.isAccent ? 0.14 : 0.08) * blast;
+                f.el.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+                f.el.style.opacity = op.toFixed(3);
+              });
+
+              /* Update flying feather shards outward with air resistance */
+              shards.forEach((s) => {
+                s.vx *= Math.pow(0.18, dt);
+                s.vy *= Math.pow(0.18, dt);
+                s.x += s.vx * dt;
+                s.y += s.vy * dt + Math.sin(idleTime * 5 + s.tumble) * 12 * dt;
+                s.rot += s.vrot * dt;
+                s.tumble += s.vtumble * dt;
+              });
+            }
+            /* ACT IV: 1700ms -> 2540ms — Magnetic Vortex Reassembly & Impact Lock */
+            else if (elapsed < 2540) {
+              if (state !== "reassembling") {
+                state = "reassembling";
+                if (statusHint) statusHint.textContent = "REASSEMBLING";
+                if (stateBadge) stateBadge.textContent = "LOCK";
+              }
+
+              const local = (elapsed - 1700) / 840;
+              const pull = Math.min(1, local * 1.12);
+
+              if (local > 0.72 && !lockRingFired) {
+                lockRingFired = true;
+                spawnLockRing();
+              }
+
+              /* Brief impact flash on final snap */
+              const impactBounce = local > 0.78 ? Math.sin(((local - 0.78) / 0.22) * Math.PI) * 0.025 : 0;
+              svg.style.transform = `translate3d(0, 0, 0) scale(${(1 + impactBounce).toFixed(3)})`;
+              eyeFlare = local > 0.72 ? Math.sin(((local - 0.72) / 0.28) * Math.PI) * 0.75 : 0;
+
+              facetMeta.forEach((f) => {
+                const shifted = Math.max(0, Math.min(1, (local - f.lockDelay) / (1 - f.lockDelay)));
+                const snap = 1 - easeOutBack(shifted);
+                const tx = f.vx * snap;
+                const ty = f.vy * snap;
+                const rot = f.spin * snap;
+                const sc = 1 - 0.12 * Math.max(0, snap);
+                f.el.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+                f.el.style.opacity = "1";
+              });
+
+              /* Whip feather shards back into the Raven silhouette */
+              shards.forEach((s) => {
+                const dx = s.homeX - s.x;
+                const dy = s.homeY - s.y;
+                s.x += dx * Math.min(1, dt * (7.5 + pull * 10));
+                s.y += dy * Math.min(1, dt * (7.5 + pull * 10));
+                s.rot += s.vrot * dt * 1.6;
+                s.tumble += s.vtumble * dt * 1.4;
+                s.alpha = Math.max(0, 1 - Math.pow(local, 1.8));
+              });
+            }
+            /* Complete -> Return cleanly to composed predator stance */
+            else {
+              state = "idle";
+              shards = [];
+              eyeFlare = 0;
+              instrument.classList.remove("is-enraged", "is-shattered");
+              if (hoverTense) instrument.classList.add("is-tense");
+              if (statusHint) statusHint.textContent = "TAP TO UNLEASH";
+              if (stateBadge) stateBadge.textContent = "No. 01";
+              svg.style.transform = "translate3d(0, 0, 0)";
+              facetMeta.forEach((f) => {
+                f.el.style.transform = "";
+                f.el.style.opacity = "1";
+              });
+            }
+          }
+
+          /* Draw active feather shards */
+          shards.forEach(drawFeatherShard);
+
+          /* Draw & advance expanding shockwave rings */
+          for (let i = rings.length - 1; i >= 0; i--) {
+            const rg = rings[i];
+            rg.r += rg.speed * dt;
+            const prog = rg.r / rg.maxR;
+            const a = rg.alpha * Math.max(0, 1 - prog);
+            if (prog >= 1 || a <= 0.01) {
+              rings.splice(i, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.strokeStyle = `rgba(${rg.color}, ${a.toFixed(3)})`;
+            ctx.lineWidth = rg.lw * (1 - prog * 0.6);
+            ctx.beginPath();
+            ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          /* Draw molten predator eye glint */
+          drawEyeGlare(eyeFlare);
+
+          requestAnimationFrame(animate);
+        }
+
+        requestAnimationFrame(animate);
+
+        /* Automatically unleash once shortly after entrance settles so the visitor sees it live */
+        setTimeout(() => {
+          const rect = instrument.getBoundingClientRect();
+          if (rect.top < window.innerHeight && rect.bottom > 0 && state === "idle") {
+            triggerRavenFury();
+          }
+        }, 1650);
+      }
+
+      /* =======================================================================
+         CHOREOGRAPHED ANIME.JS HERO ENTRANCE & METRIC COUNT-UP
+         ======================================================================= */
+      function runEntranceChoreography() {
+        if (prefersReducedMotion || typeof window.anime !== "function") return;
+
+        const tl = window.anime.timeline({
+          easing: "cubicBezier(0.16, 1, 0.3, 1)"
+        });
+
+        /* 1. Masked display headline lines glide upward */
+        tl.add({
+          targets: ".hero-title .line-inner",
+          translateY: ["108%", "0%"],
+          opacity: [0, 1],
+          duration: 980,
+          delay: window.anime.stagger(110)
+        })
+        /* 2. Supporting copy, CTAs, and instrument chamber settle */
+        .add({
+          targets: ".hero-stagger",
+          translateY: [22, 0],
+          opacity: [0, 1],
+          duration: 850,
+          delay: window.anime.stagger(85)
+        }, "-=680");
+
+        /* 3. Smooth numerical count-up for verified stats */
+        document.querySelectorAll(".metric-val[data-count]").forEach((el) => {
+          const target = Number(el.dataset.count);
+          const padLen = Number(el.dataset.pad || 2);
+          const counter = { v: 0 };
+          window.anime({
+            targets: counter,
+            v: target,
+            round: 1,
+            duration: 1100,
+            delay: 420,
+            easing: "easeOutExpo",
+            update: () => {
+              el.textContent = String(counter.v).padStart(padLen, "0");
+            }
+          });
+        });
+      }
+
+      function bootVisuals() {
+        initContourCanvas();
+        initEspCanvas();
+        runEntranceChoreography();
+        initRavenFuryEngine();
+      }
+
+      if (document.readyState === "loading") {
+        window.addEventListener("DOMContentLoaded", bootVisuals);
+      } else {
+        bootVisuals();
+      }
+    })();
+  </script>
+</body>
+</html>
